@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Vertrag und Verfassung</title>
+<meta name="claude:search" content="Informationsportal zum Vertragspaket Schweiz–EU und zur Schweizer Bundesverfassung. Vertragsartikel stehen im Wortlaut neben dem betroffenen Verfassungsartikel, mit Klartext, Thesen beider Seiten und Fallbeispiel. Mit Themenfilter, Suche, Glossar und durchspielbarem Szenario zum Rahmenabkommen und den Bilateralen III. Rot für die Verfassung, Blau für den Vertrag.">
+<meta name="description" content="Die Vertragsartikel des Pakets Schweiz–EU im Wortlaut, verglichen mit der Bundesverfassung.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="sprung" href="#artikel">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <a class="marke" href="#start">Vertrag und Verfassung</a>
+  <nav aria-label="Hauptnavigation" class="scroll">
+    <a href="#artikel">Vertragsartikel</a>
+    <a href="#szenario">Szenario</a>
+    <a href="#staat">Staatsverständnis</a>
+    <a href="#wirtschaft">Wirtschaft</a>
+    <a href="#glossar">Glossar</a>
+    <a href="#quellen">Quellen</a>
+  </nav>
+</header>
+
+<main>
+<section id="start" class="start" aria-labelledby="h-start">
+  <div class="start-text">
+    <h1 id="h-start">Was im Vertrag steht und was in der Verfassung</h1>
+    <p>Das Paket Schweiz–EU regelt, wie die Schweiz neues EU-Recht übernimmt und wer Streit entscheidet. Hier stehen die Artikel im Wortlaut neben der Bundesverfassung. Was Fachleute und Parteien daraus schliessen, ist davon getrennt.</p>
+  </div>
+  <div class="naht">
+    <figure class="feld bv">
+      <figcaption>Bundesverfassung, Art. 148 Abs. 1</figcaption>
+      <blockquote>Die Bundesversammlung übt unter Vorbehalt der Rechte von Volk und Ständen die oberste Gewalt im Bund aus.</blockquote>
+    </figure>
+    <figure class="feld vt">
+      <figcaption>Protokoll zur Freizügigkeit, Art. 5 Abs. 2 (Auszug)</figcaption>
+      <blockquote>Rechtsakte der Union, die […] in das Abkommen integriert werden, werden durch ihre Integration Teil der Schweizer Rechtsordnung […].</blockquote>
+    </figure>
+  </div>
+  <div class="lage">
+    <p><strong>Wo das Geschäft steht.</strong> Der Entwurf für ein Rahmenabkommen von 2018 wurde 2021 nicht unterzeichnet. Das Nachfolgepaket ist seit dem 2. März 2026 unterzeichnet, aber nicht in Kraft. Der Nationalrat will nur das Volksmehr (104 zu 93), der Ständerat auch das Ständemehr. Das Stromabkommen lehnte der Ständerat ab. Die Beratung geht im Frühjahr 2027 weiter, eine Abstimmung wird für 2028 erwartet.</p>
+    <p class="klein">Stand <span id="stand"></span>. Quellen: <span id="lagequellen"></span></p>
+  </div>
+</section>
+
+<section id="artikel" class="band" aria-labelledby="h-artikel">
+  <h2 id="h-artikel">Die harten Vertragsartikel</h2>
+  <form class="filter" id="filter" role="search">
+    <div class="suche">
+      <label for="suche">Artikel durchsuchen</label>
+      <input id="suche" type="search" autocomplete="off" placeholder="z. B. Referendum, Kanton, Art. 190">
+    </div>
+    <fieldset>
+      <legend>Thema</legend>
+      <div class="chips" id="chips"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Anzeige</legend>
+      <div class="umschalter">
+        <label><input type="radio" name="sicht" id="sicht-alles" value="alles" checked><span>Fakten und Bewertung</span></label>
+        <label><input type="radio" name="sicht" id="sicht-fakten" value="fakten"><span>Nur Fakten</span></label>
+      </div>
+    </fieldset>
+  </form>
+  <p id="treffer" class="treffer" role="status"></p>
+  <div class="bibliothek">
+    <nav id="liste" aria-label="Gefundene Vertragsartikel"></nav>
+    <article id="detail" aria-live="off" tabindex="-1"></article>
+  </div>
+</section>
+
+<section id="szenario" class="band dunkel" aria-labelledby="h-szenario">
+  <h2 id="h-szenario">Was passiert, wenn die EU neues Recht erlässt?</h2>
+  <p class="breit">Wählen Sie die Weichen. Die Schritte folgen aus den Regeln im Protokoll zur Freizügigkeit (IP-FZA) und in der Bundesverfassung. Es ist ein Modell, keine Vorhersage.</p>
+  <div class="szenario">
+    <form id="szform"></form>
+    <div>
+      <ol id="szschritte" class="schritte" aria-live="polite"></ol>
+      <div id="ki" class="ki" hidden>
+        <button type="button" id="kiknopf" class="knopf">Mit Gemini in Alltagssprache erklären</button>
+        <p class="klein">Der gewählte Ablauf wird an Google übermittelt. Keine persönlichen Angaben.</p>
+        <div id="kiantwort" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="staat" class="band" aria-labelledby="h-staat">
+  <h2 id="h-staat">Zwei Arten, einen Staat und ein Recht zu denken</h2>
+  <p class="breit">Die Schweiz baut ihre Ordnung von unten auf, die EU sichert ein gemeinsames Recht für viele Staaten. Das Paket macht die Schweiz nicht zum Mitglied. Die dritte Spalte zeigt, was davon tatsächlich gelten würde.</p>
+  <div class="scroll"><table class="stack" id="staattab"><thead><tr><th>Thema</th><th class="r">Schweiz</th><th class="b">EU für ihre Mitglieder</th><th>Mit dem Paket</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="wirtschaft" class="band grau" aria-labelledby="h-wirtschaft">
+  <h2 id="h-wirtschaft">Wirtschaft: eine Debatte über Modelle</h2>
+  <p class="breit">Vertragstexte lassen sich nachlesen, Prognosen bis 2045 nicht. Dieses Portal behandelt sie deshalb nach den Vertragsartikeln. Die Zahlen stammen aus Modellen und beschreiben einen Wegfall der Bilateralen I, nicht den Nutzen des neuen Pakets.</p>
+  <div id="modelle" class="modelle"></div>
+  <div class="scroll"><table class="stack" id="wirttab"><thead><tr><th>Frage</th><th>Studien und Argumente der Befürworter</th><th>Einwände der Kritiker</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="glossar" class="band" aria-labelledby="h-glossar">
+  <h2 id="h-glossar">Glossar</h2>
+  <p class="breit">Unterstrichelte Wörter öffnen diese Erklärungen direkt im Text. Der Themenfilter oben gilt auch hier.</p>
+  <dl id="glossarliste"></dl>
+</section>
+
+<section id="quellen" class="band grau" aria-labelledby="h-quellen">
+  <h2 id="h-quellen">Quellen und Methode</h2>
+  <div class="methode">
+    <div>
+      <h3>So trennen wir Fakt und Bewertung</h3>
+      <ul>
+        <li><strong>Wortlaut</strong> ist amtlicher Text, in Serifenschrift. Auslassungen sind mit […] markiert, Ergänzungen stehen in eckigen Klammern.</li>
+        <li><strong>Klartext und Fallbeispiele</strong> schreibt die Redaktion. Sie sind nicht rechtsverbindlich, die Fälle sind erfunden.</li>
+        <li><strong>Bewertungen</strong> sind Aussagen Dritter mit Name und Quelle, sinngemäss wiedergegeben. Beide Thesen sehen gleich aus, ihre Reihenfolge ist kein Urteil.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Was dieser Prototyp nicht leistet</h3>
+      <ul>
+        <li>Er zeigt Beispiele aus dem Protokoll zur Freizügigkeit und dem Beihilfeprotokoll zum Landverkehr. Andere Abkommen weichen in Einzelheiten ab.</li>
+        <li>Dass Wirtschaftsprognosen nach den Vertragsartikeln kommen, ist ein redaktioneller Entscheid.</li>
+        <li>Die Texte sind juristisch nicht gegengelesen. Impressum und verantwortliche Stelle fehlen noch.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Alle Quellen</h3>
+  <ul id="quellenliste" class="quellenliste"></ul>
+</section>
+</main>
+
+<footer class="fuss"><p>Prototyp. Keine Rechtsberatung, kein amtliches Angebot.</p></footer>
+
+<aside id="begriff" class="begriff" role="dialog" aria-labelledby="begriff-t" hidden>
+  <button type="button" id="begriff-zu" aria-label="Erklärung schliessen">Schliessen</button>
+  <h3 id="begriff-t" tabindex="-1"></h3>
+  <p id="begriff-d"></p>
+  <p id="begriff-s" class="klein"></p>
+</aside>
+
+<script src="daten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+/* Rot = Bundesverfassung, Blau = Vertrag. Bewertungen sind neutral grau und gestrichelt,
+   damit keine der beiden Thesen durch Farbe bevorzugt wird. Keine externen Schriften. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #151517);
+  --ink: light-dark(#17171a, #f1f1ee);
+  --leise: light-dark(#5a5a61, #b0b0b6);
+  --grau: light-dark(#efeeec, #212124);
+  --linie: light-dark(#c9c8c5, #45454b);
+  --rot: light-dark(#c4122f, #a90f28);
+  --blau: light-dark(#17388f, #1b3f9e);
+  --rot-t: light-dark(#b00f29, #ff8f9c);
+  --blau-t: light-dark(#17388f, #a5bbff);
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Charter, "Iowan Old Style", "Source Serif 4", Georgia, serif;
+  --rand: max(4vw, 16px);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 72px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0 }
+h1 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance }
+h3 { font-size: 19px; line-height: 1.3 }
+a { color: var(--blau-t); text-underline-offset: 3px }
+.scroll { overflow-x: auto }
+.klein { font-size: 14px; color: var(--leise) }
+.breit { max-width: 68ch; margin-top: 14px }
+:focus-visible { outline: 3px solid var(--blau-t); outline-offset: 2px }
+.sprung { position: absolute; left: -999px }
+.sprung:focus { left: 16px; top: 8px; z-index: 9; background: var(--bg); padding: 10px }
+
+.kopf { display: flex; gap: 8px 28px; align-items: center; padding: 0 var(--rand); border-bottom: 1px solid var(--linie); background: var(--bg) }
+.kopf nav { display: flex; gap: 4px; margin-left: auto }
+.kopf a { flex: none; color: inherit; text-decoration: none; padding: 14px 10px; font-size: 15px }
+.kopf nav a:hover { text-decoration: underline }
+.kopf .marke { font-weight: 700; padding-left: 0 }
+@media (min-width: 900px) { .kopf { position: sticky; top: 0; z-index: 5 } }
+@media (max-width: 700px) { .kopf { display: block } .kopf .marke { display: block; padding-bottom: 0 } .kopf nav a:first-child { padding-left: 0 } }
+
+.start-text { padding: clamp(28px, 4vw, 56px) var(--rand); display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px 5vw; align-items: end }
+.start-text p { font-size: 17px; max-width: 60ch }
+.naht { display: grid; grid-template-columns: 1fr 1fr }
+.feld { color: #fff; padding: clamp(24px, 4vw, 56px) var(--rand) }
+.feld.bv { background: var(--rot) }
+.feld.vt { background: var(--blau) }
+.feld figcaption { font-size: 15px; font-weight: 700; margin-bottom: 16px }
+.feld blockquote { font: clamp(21px, 2.7vw, 34px)/1.28 var(--serif); max-width: 24em }
+.lage { padding: 22px var(--rand); background: var(--grau) }
+.lage p { max-width: 95ch }
+.lage .klein { margin-top: 8px }
+@media (max-width: 760px) { .start-text, .naht { grid-template-columns: 1fr } }
+
+.band { padding: clamp(40px, 5vw, 72px) var(--rand) }
+.band.grau { background: var(--grau) }
+
+.filter { display: flex; flex-wrap: wrap; gap: 18px 36px; margin-top: 24px; align-items: flex-end }
+.filter fieldset { border: 0; padding: 0; margin: 0 }
+.filter legend, .filter .suche label { font-size: 14px; font-weight: 700; padding: 0; margin-bottom: 6px; display: block }
+.suche { flex: 1 1 260px; max-width: 360px }
+input[type=search] { width: 100%; height: 44px; font: 16px var(--sans); padding: 0 12px; border: 1px solid var(--leise); background: var(--bg); color: var(--ink); border-radius: 0 }
+.chips { display: flex; flex-wrap: wrap; gap: 8px }
+.chips button, .knopf { min-height: 44px; padding: 0 14px; font: 15px var(--sans); border: 1px solid var(--leise); background: transparent; color: inherit; cursor: pointer }
+.chips button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.umschalter { display: flex; flex-wrap: wrap }
+.umschalter label { position: relative; cursor: pointer }
+.umschalter input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.umschalter span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 15px; border: 1px solid var(--leise) }
+.umschalter label + label span { border-left: 0 }
+.umschalter input:checked + span { background: var(--ink); color: var(--bg) }
+.umschalter input:focus-visible + span { outline: 3px solid var(--blau-t); outline-offset: 2px }
+.treffer { margin: 18px 0; color: var(--leise) }
+.treffer button { font: inherit; color: var(--blau-t); background: none; border: 0; padding: 8px; text-decoration: underline; cursor: pointer }
+
+.bibliothek { display: grid; grid-template-columns: 270px 1fr; gap: 32px; align-items: start }
+#liste a { display: block; padding: 13px 12px; border-top: 1px solid var(--linie); color: inherit; text-decoration: none }
+#liste a:last-child { border-bottom: 1px solid var(--linie) }
+#liste a:hover { background: var(--grau) }
+#liste a[aria-current] { background: var(--blau); color: #fff }
+#liste strong { display: block; line-height: 1.3 }
+#liste small { font-size: 14px }
+@media (min-width: 981px) { #liste { position: sticky; top: 72px } }
+@media (max-width: 980px) {
+  .bibliothek { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  #liste { display: flex; overflow-x: auto; gap: 8px }
+  #liste a, #liste a:last-child { flex: 0 0 200px; border: 1px solid var(--linie) }
+}
+
+#detail:focus { outline: none }
+.dkopf h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15 }
+.dkopf p { font-size: 17px; margin-top: 6px }
+.modul { margin-top: 32px }
+.modul > header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding-bottom: 8px; border-bottom: 2px solid var(--ink); margin-bottom: 16px }
+.modul > header h4 { font-size: 20px }
+.art { font-size: 14px; padding: 2px 9px; border: 1px solid currentColor }
+.art.fakt { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.art.bewertung { border-style: dashed }
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px }
+.gesetz { margin-bottom: 18px }
+.gesetz b { display: block; font-size: 15px; margin-bottom: 4px }
+.gesetz blockquote { font: 17px/1.5 var(--serif); hyphens: auto }
+.gesetz.v b { color: var(--blau-t) }
+.gesetz.c b { color: var(--rot-t) }
+.gesetz p { margin-top: 6px; font-size: 15px; color: var(--leise) }
+.klar { background: var(--grau); padding: 18px 20px; align-self: start }
+.klar h5 { margin: 0 0 8px; font-size: 16px }
+.klar p + p { margin-top: 10px }
+.these { border: 1px dashed var(--leise); padding: 18px 20px }
+.these h5 { margin: 0 0 4px; font-size: 18px }
+.these > div { margin-top: 14px }
+.these .rolle { font-size: 14px; color: var(--leise) }
+.qu { font-size: 14px }
+.hinweis { padding: 14px 20px; border: 1px dashed var(--leise) }
+.fall ol { padding-left: 1.4em; max-width: 70ch }
+.fall li { margin-top: 8px }
+.fall .offen { margin-top: 14px; max-width: 70ch }
+.leer { padding: 32px; background: var(--grau) }
+
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; text-decoration: underline dotted 2px; text-decoration-color: var(--blau-t); text-underline-offset: 4px }
+.begriff { position: fixed; right: 20px; bottom: 20px; width: min(400px, calc(100vw - 32px)); padding: 18px 20px 20px; background: var(--ink); color: var(--bg); z-index: 8; box-shadow: 0 6px 30px #0005 }
+.begriff .klein { color: inherit; margin-top: 8px }
+.begriff p { margin-top: 6px }
+.begriff button { float: right; min-height: 44px; margin: -10px -8px 0 8px; padding: 0 8px; font: 15px var(--sans); background: none; color: inherit; border: 0; text-decoration: underline; cursor: pointer }
+@media (max-width: 600px) { .begriff { right: 0; bottom: 0; width: 100% } }
+
+.dunkel { background: var(--blau); color: #fff }
+.dunkel :focus-visible { outline-color: #fff }
+.szenario { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 40px; margin-top: 28px; align-items: start }
+.szenario label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 18px }
+.szenario select { display: block; width: 100%; min-height: 48px; margin-top: 6px; font: 16px var(--sans); padding: 0 10px; background: #fff; color: #17171a; border: 0; border-radius: 0 }
+.szenario select:disabled { opacity: .45 }
+.schritte { list-style: none; padding: 0 }
+.schritte li { display: grid; grid-template-columns: 130px 1fr; gap: 4px 20px; padding: 14px 0; border-top: 1px solid #ffffff55 }
+.schritte .wer { font-weight: 700 }
+.schritte .dauer { display: block; font-weight: 400; font-size: 14px }
+.schritte small { display: block; font-size: 14px; opacity: .85 }
+.schritte .ende { background: #fff; color: #17171a; padding: 16px }
+.ki { margin-top: 20px }
+.ki .klein { color: #dfe5fa; margin-top: 6px }
+.ki .knopf { border-color: #fff }
+#kiantwort:not(:empty) { margin-top: 14px; padding: 16px; border: 1px dashed #fff; white-space: pre-line }
+@media (max-width: 800px) { .szenario { grid-template-columns: minmax(0, 1fr); gap: 16px } }
+@media (max-width: 520px) { .schritte li { grid-template-columns: 1fr } }
+
+table { border-collapse: collapse; width: 100%; margin-top: 28px }
+th, td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--linie) }
+th { font-size: 15px; border-bottom: 2px solid var(--ink) }
+th.r { color: var(--rot-t) } th.b { color: var(--blau-t) }
+td:first-child { font-weight: 700; width: 17% }
+td .klein { display: block; margin-top: 4px }
+.modelle { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; margin-top: 28px }
+.modelle dl { display: flex; gap: 32px; margin: 10px 0 }
+.modelle dt { font-size: 14px }
+.modelle dd { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; white-space: nowrap }
+
+#glossarliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 24px 36px; margin-top: 28px }
+#glossarliste dt { font-weight: 700; font-size: 17px }
+.methode { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px; margin: 24px 0 32px }
+.methode li, .quellenliste li { margin-top: 8px }
+.methode ul, .quellenliste { padding-left: 1.2em }
+.quellenliste { columns: 2 380px; column-gap: 40px; font-size: 15px }
+.quellenliste li { break-inside: avoid }
+.fuss { padding: 24px var(--rand); font-size: 15px }
+
+@media (max-width: 700px) {
+  .stack thead { display: none }
+  .stack tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--linie) }
+  .stack td { display: block; border: 0; padding: 4px 0; width: auto }
+  .stack td:first-child { width: auto; font-size: 18px }
+  .stack td:not(:first-child)::before { content: attr(data-l); display: block; font-size: 14px; font-weight: 700; margin-top: 6px }
+}
+@media print {
+  .kopf, .filter, .treffer, #liste, .begriff, .ki { display: none }
+  .bibliothek { display: block }
+}

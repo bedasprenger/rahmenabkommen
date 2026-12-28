@@ -1,0 +1,190 @@
+"use strict";
+{
+  // Adresse des Szenario-Proxys (server/szenario-proxy.mjs), z. B. "/api/szenario".
+  // Leer = die KI-Erklärung bleibt ausgeblendet. Hier gehört nie ein API-Schlüssel hin.
+  const KI_ENDPUNKT = "";
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ohneMarken = s => s.replace(/\[\[\w+\|([^\]]+)\]\]/g, "$1");
+  const mitGlossar = s => esc(s).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, k, w) => `<button type="button" class="term" data-begriff="${k}" aria-haspopup="dialog">${w}</button>`);
+  const quelle = (k, zusatz = "") => [].concat(k).map(x => `<a class="qu" href="${esc(Q[x].u)}">${esc(Q[x].t)}</a>`).join("<br>") + (zusatz ? `<span class="qu">, ${esc(zusatz)}</span>` : "");
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  /* ---------- Filterzustand ---------- */
+  const zustand = { suche: "", themen: [], sicht: "alles", artikel: ARTIKEL[0].id };
+  try { Object.assign(zustand, JSON.parse(sessionStorage.getItem("vv-filter") || "{}")); } catch { /* ohne Speicher weiter */ }
+  zustand.themen = zustand.themen.filter(t => THEMEN[t]);
+  const merken = () => { try { sessionStorage.setItem("vv-filter", JSON.stringify(zustand)); } catch { /* egal */ } };
+
+  // Suchtext je Artikel. In «Nur Fakten» werden Bewertungen nicht durchsucht.
+  const suchtext = (a, sicht) => norm(ohneMarken([
+    a.titel, a.norm, a.frage, a.vorlaeufer, a.klartext, a.fall.titel, a.fall.schritte, a.themen.map(t => THEMEN[t]),
+    a.wortlaut.map(w => w.s + " " + w.t), a.verfassung.map(v => v.s + " " + v.t + " " + v.b),
+    sicht === "alles" ? [...a.konflikt, ...a.vereinbar].map(x => x.wer + " " + x.t) : [],
+  ].flat(2).join(" ")));
+
+  const passtThema = themen => !zustand.themen.length || zustand.themen.some(t => themen.includes(t));
+  const gefiltert = () => {
+    const worte = norm(zustand.suche).split(/\s+/).filter(Boolean);
+    return ARTIKEL.filter(a => passtThema(a.themen) && worte.every(w => suchtext(a, zustand.sicht).includes(w)));
+  };
+
+  /* ---------- Bibliothek ---------- */
+  const thesen = (titel, liste) => `<section class="these"><h5>${titel}</h5>${liste.map(x => `
+    <div><strong>${esc(x.wer)}</strong><br><span class="rolle">${esc(x.rolle)}</span>
+    <p>${mitGlossar(x.t)}</p>${quelle(x.q)}</div>`).join("")}</section>`;
+
+  const modul = (titel, art, klasse, inhalt, extra = "") =>
+    `<section class="modul ${extra}"><header><h4>${titel}</h4><span class="art ${klasse}">${art}</span></header>${inhalt}</section>`;
+
+  const detail = a => `
+    <header class="dkopf"><h3>${esc(a.titel)}</h3><p>${esc(a.frage)}</p><p class="klein">${esc(a.norm)}. ${esc(a.vorlaeufer)}</p></header>
+    ${modul("Wortlaut und Übersetzung", "Fakt: amtlicher Text", "fakt", `<div class="zwei"><div>
+      ${a.wortlaut.map(w => `<div class="gesetz v"><b>${esc(w.s)}</b><blockquote>${esc(w.t)}</blockquote></div>`).join("")}${quelle(a.wq)}</div>
+      <div class="klar"><h5>In Alltagssprache (Redaktion, nicht rechtsverbindlich)</h5>${a.klartext.map(t => `<p>${mitGlossar(t)}</p>`).join("")}</div></div>`)}
+    ${modul("Verfassungsbezug", "Fakt: amtlicher Text", "fakt", `<div class="zwei">
+      ${a.verfassung.map(v => `<div class="gesetz c"><b>${esc(v.s)}</b><blockquote>${esc(v.t)}</blockquote><p>Redaktion: ${esc(v.b)}</p></div>`).join("")}</div>${quelle("bv")}`)}
+    ${zustand.sicht === "alles"
+      ? modul("Konflikt oder vereinbar?", "Bewertung Dritter", "bewertung", `<div class="zwei">${thesen("Konfliktthese", a.konflikt)}${thesen("Vereinbarkeitsthese", a.vereinbar)}</div>`)
+      : `<p class="modul hinweis">Bewertungen sind ausgeblendet. Mit «Fakten und Bewertung» erscheinen beide Thesen.</p>`}
+    ${modul("Fallbeispiel: " + esc(a.fall.titel), "Erfundenes Beispiel", "", `<ol>${a.fall.schritte.map(s => `<li>${mitGlossar(s)}</li>`).join("")}</ol>
+      <p class="offen"><strong>Offen bleibt:</strong> ${esc(a.fall.offen)}</p><p>${quelle(a.fall.q, a.fall.ziff)}</p>`, "fall")}`;
+
+  const zeichneBibliothek = () => {
+    const treffer = gefiltert();
+    const gewaehlt = treffer.find(a => a.id === zustand.artikel) || treffer[0];
+    document.querySelectorAll("#chips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.thema ? zustand.themen.includes(b.dataset.thema) : !zustand.themen.length));
+    $("liste").innerHTML = treffer.map(a => `<a href="#${a.id}"${a === gewaehlt ? ' aria-current="true"' : ""}><strong>${esc(a.titel)}</strong><small>${esc(a.norm)}</small></a>`).join("");
+    const aktiv = zustand.themen.length || zustand.suche;
+    $("treffer").innerHTML = `${treffer.length} von ${ARTIKEL.length} Artikeln${aktiv ? ' <button type="button" id="zurueck">Filter zurücksetzen</button>' : ""}`;
+    $("detail").innerHTML = gewaehlt ? detail(gewaehlt) : `<p class="leer">Kein Artikel passt zu dieser Auswahl. Entfernen Sie ein Thema oder kürzen Sie den Suchbegriff.</p>`;
+    $("glossarliste").innerHTML = Object.values(GLOSSAR).filter(g => passtThema(g.themen)).sort((a, b) => a.w.localeCompare(b.w, "de"))
+      .map(g => `<div><dt>${esc(g.w)}</dt><dd>${esc(g.d)} <span class="klein">${esc(g.s)}</span></dd></div>`).join("");
+    merken();
+  };
+
+  $("chips").innerHTML = `<button type="button" data-thema="">Alle</button>` + Object.entries(THEMEN).map(([k, t]) => `<button type="button" data-thema="${k}">${t}</button>`).join("");
+  $("chips").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const t = b.dataset.thema;
+    zustand.themen = !t ? [] : zustand.themen.includes(t) ? zustand.themen.filter(x => x !== t) : [...zustand.themen, t];
+    zeichneBibliothek();
+  });
+  $("suche").value = zustand.suche;
+  $("suche").addEventListener("input", e => { zustand.suche = e.target.value; zeichneBibliothek(); });
+  $("filter").addEventListener("submit", e => e.preventDefault());
+  $("sicht-" + (zustand.sicht === "fakten" ? "fakten" : "alles")).checked = true;
+  document.querySelectorAll("[name=sicht]").forEach(r => r.addEventListener("change", () => { zustand.sicht = r.value; zeichneBibliothek(); }));
+  $("treffer").addEventListener("click", e => {
+    if (e.target.id !== "zurueck") return;
+    zustand.suche = $("suche").value = ""; zustand.themen = [];
+    zeichneBibliothek(); $("suche").focus();
+  });
+
+  // Jeder Artikel hat eine eigene Adresse, z. B. #streitbeilegung.
+  const ausAdresse = () => {
+    const a = ARTIKEL.find(x => x.id === location.hash.slice(1)); if (!a) return;
+    zustand.artikel = a.id;
+    if (!gefiltert().includes(a)) { zustand.suche = $("suche").value = ""; zustand.themen = []; }
+    zeichneBibliothek();
+    $("detail").scrollIntoView(); $("detail").focus({ preventScroll: true });
+  };
+  addEventListener("hashchange", ausAdresse);
+  // Ein Klick auf die bereits aktive Adresse löst kein hashchange aus.
+  $("liste").addEventListener("click", e => {
+    const l = e.target.closest("a");
+    if (l && l.hash === location.hash) { e.preventDefault(); ausAdresse(); }
+  });
+
+  /* ---------- Glossar im Text ---------- */
+  let ausloeser = null;
+  const schliessen = () => { $("begriff").hidden = true; if (ausloeser?.isConnected) ausloeser.focus({ preventScroll: true }); ausloeser = null; };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-begriff]");
+    if (b) {
+      const g = GLOSSAR[b.dataset.begriff];
+      ausloeser = b;
+      $("begriff-t").textContent = g.w; $("begriff-d").textContent = g.d; $("begriff-s").textContent = "Grundlage: " + g.s;
+      $("begriff").hidden = false; $("begriff-t").focus({ preventScroll: true });
+    } else if (!$("begriff").hidden && !e.target.closest("#begriff")) { ausloeser = null; $("begriff").hidden = true; }
+  });
+  $("begriff-zu").addEventListener("click", schliessen);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !$("begriff").hidden) schliessen(); });
+
+  /* ---------- Szenario ---------- */
+  const WEICHEN = [
+    { id: "bereich", f: "Worum geht es im neuen EU-Rechtsakt?", o: { normal: "Bereich des Abkommens", ausnahme: "Vereinbarte Ausnahme" } },
+    { id: "instanz", f: "Wer muss in der Schweiz zustimmen?", o: { volk: "Parlament und Volk", parlament: "Nur das Parlament", bundesrat: "Nur der Bundesrat" } },
+    { id: "entscheid", f: "Wie entscheidet die Schweiz?", o: { nein: "Nein", ja: "Ja" } },
+    { id: "eugh", f: "Stellt sich eine Auslegungsfrage zu EU-Recht?", o: { ja: "Ja, relevant und notwendig", nein: "Nein" } },
+    { id: "spruch", f: "Was entscheidet das Schiedsgericht?", o: { verletzt: "Schweiz verletzt den Vertrag", ok: "Keine Verletzung" } },
+    { id: "folge", f: "Was tut die Schweiz danach?", o: { bleibt: "Bleibt beim Nein", folgt: "Übernimmt doch" } },
+  ];
+  const wahl = { bereich: "normal", instanz: "volk", entscheid: "nein", eugh: "ja", spruch: "verletzt", folge: "bleibt" };
+
+  const ablauf = w => {
+    const s = [], plus = (wer, dauer, t, norm, ende) => s.push({ wer, dauer, t, norm, ende });
+    plus("EU", "", "Die Kommission bereitet den Rechtsakt vor und zieht Schweizer Sachverständige bei. Bei der Verabschiedung in der EU stimmt die Schweiz nicht mit.", "Art. 4 IP-FZA");
+    if (w.bereich === "ausnahme") {
+      plus("Ergebnis", "", "Der Rechtsakt fällt unter eine vereinbarte Ausnahme. Es besteht keine Pflicht zur Übernahme.", "Art. 5 Abs. 7 IP-FZA", true);
+      return s;
+    }
+    if (w.instanz === "bundesrat" && w.entscheid === "nein") plus("Gemischter Ausschuss", "", "Der Bundesrat ermächtigt die Schweizer Delegation nicht zur Zustimmung. Es kommt kein Beschluss zustande.", "Art. 5 Abs. 4 IP-FZA, Art. 184 BV");
+    else plus("Gemischter Ausschuss", "so rasch wie möglich", "Beide Seiten beschliessen im Einvernehmen, den Rechtsakt ins Abkommen aufzunehmen.", "Art. 5 Abs. 4 IP-FZA");
+    if (w.instanz !== "bundesrat") plus("Parlament", "höchstens 2 Jahre", w.instanz === "parlament" && w.entscheid === "nein" ? "Die Bundesversammlung lehnt die Genehmigung ab." : "Die Bundesversammlung genehmigt den Beschluss. Bis das Verfahren abgeschlossen ist, gilt er vorläufig, ausser die Schweiz begründet, warum das nicht möglich ist.", "Art. 166 Abs. 2 BV, Art. 6 Abs. 2 und 3 IP-FZA");
+    if (w.instanz === "volk") plus("Volk", "1 Jahr zusätzlich", w.entscheid === "nein" ? "Das Referendum kommt zustande, die Stimmberechtigten sagen Nein. Es zählt das Volksmehr." : "Das Referendum kommt zustande, die Stimmberechtigten sagen Ja. Es zählt das Volksmehr.", "Art. 141 BV, Art. 6 Abs. 2 IP-FZA");
+    if (w.entscheid === "ja") { plus("Ergebnis", "", "Der EU-Rechtsakt wird Teil der Schweizer Rechtsordnung.", "Art. 5 Abs. 2 IP-FZA", true); return s; }
+    plus("Gemischter Ausschuss", "3 Monate", "Der Rechtsakt gilt in der Schweiz nicht. Die EU sieht die Pflicht zur Übernahme verletzt, beide Seiten suchen eine Lösung und finden keine.", "Art. 10 Abs. 1 und 2 IP-FZA");
+    plus("Schiedsgericht", "in der Regel 12 Monate", "Die EU ruft das paritätische Schiedsgericht an.", "Anlage Art. III.8");
+    if (w.eugh === "ja") plus("EuGH", "Frist steht still", "Das Schiedsgericht legt die Auslegungsfrage vor. Die Antwort bindet das Schiedsgericht. Vergleichbare Verfahren dauerten 2024 im Schnitt 17,2 Monate.", "Art. 10 Abs. 3 und 4 IP-FZA, Botschaft Ziff. 2.1.6.4");
+    if (w.spruch === "ok") { plus("Ergebnis", "", "Das Schiedsgericht stellt keine Verletzung fest. Der Rechtsakt gilt in der Schweiz nicht, Ausgleichsmassnahmen sind unzulässig.", "Art. 10 und 11 IP-FZA", true); return s; }
+    plus("Schiedsgericht", "", "Es stellt fest, dass die Schweiz den Vertrag verletzt. Der Rechtsakt gilt dadurch noch nicht. Die Übernahme braucht weiterhin das Schweizer Verfahren.", "Botschaft Ziff. 2.1.6.4");
+    if (w.folge === "folgt") { plus("Ergebnis", "", "Die Schweiz entscheidet nochmals in ihrem ordentlichen Verfahren und übernimmt den Rechtsakt.", "Art. 10 Abs. 5 IP-FZA", true); return s; }
+    plus("EU", "wirksam nach 3 Monaten", "Sie kündigt Ausgleichsmassnahmen an, möglich auch in einem anderen Binnenmarktabkommen. Ob sie verhältnismässig sind, kann das Schiedsgericht prüfen.", "Art. 11 Abs. 1 und 2 IP-FZA");
+    plus("Ergebnis", "", "Der Rechtsakt gilt in der Schweiz nicht. Der Vertrag bleibt in Kraft, die Schweiz trägt die Ausgleichsmassnahmen. Welche das wären, lässt sich nicht vorhersagen.", "Botschaft Ziff. 2.1.6.2.8", true);
+    return s;
+  };
+
+  // Weichen, die auf dem gewählten Weg nicht erreicht werden, sind gesperrt.
+  const gesperrt = (id, w) => id !== "bereich" && w.bereich === "ausnahme"
+    || ["eugh", "spruch", "folge"].includes(id) && w.entscheid === "ja"
+    || id === "folge" && w.spruch === "ok";
+
+  $("szform").innerHTML = WEICHEN.map(x => `<label for="sz-${x.id}">${x.f}<select id="sz-${x.id}" data-w="${x.id}">${Object.entries(x.o).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select></label>`).join("");
+  let anfrage = null;
+  const zeichneSzenario = () => {
+    WEICHEN.forEach(x => { const s = $("sz-" + x.id); s.value = wahl[x.id]; s.disabled = gesperrt(x.id, wahl); });
+    $("szschritte").innerHTML = ablauf(wahl).map(s => `<li${s.ende ? ' class="ende"' : ""}><span class="wer">${s.wer}${s.dauer ? `<span class="dauer">${s.dauer}</span>` : ""}</span><span>${s.t}<small>${s.norm}</small></span></li>`).join("");
+    anfrage?.abort(); anfrage = null; $("kiantwort").textContent = ""; $("kiknopf").disabled = false;
+  };
+  $("szform").addEventListener("change", e => { wahl[e.target.dataset.w] = e.target.value; zeichneSzenario(); });
+  $("szform").addEventListener("submit", e => e.preventDefault());
+
+  /* ---------- Optionale KI-Erklärung über den eigenen Proxy ---------- */
+  $("ki").hidden = !KI_ENDPUNKT;
+  $("kiknopf").addEventListener("click", async () => {
+    const eigene = anfrage = new AbortController();
+    $("kiknopf").disabled = true; $("kiantwort").textContent = "Erklärung wird erstellt …";
+    try {
+      const r = await fetch(KI_ENDPUNKT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(wahl), signal: eigene.signal });
+      if (!r.ok) throw new Error(r.status);
+      const { text } = await r.json();
+      if (anfrage === eigene) $("kiantwort").textContent = "Von einer KI erstellt, nicht redaktionell geprüft. Massgebend ist der Ablauf oben.\n\n" + text;
+    } catch {
+      if (anfrage === eigene) $("kiantwort").textContent = "Die Erklärung ist gerade nicht verfügbar. Der Ablauf oben ist vollständig.";
+    } finally { if (anfrage === eigene) $("kiknopf").disabled = false; }
+  });
+
+  /* ---------- Übrige Abschnitte ---------- */
+  $("stand").textContent = STAND;
+  $("lagequellen").innerHTML = [["instaEnde", "EDA 2021"], ["srfNR", "SRF"], ["plattformj", "Plattform J"], ["strom", "Cash"], ["politiq", "Politiq"]].map(([k, t]) => `<a href="${esc(Q[k].u)}">${t}</a>`).join(", ") + ".";
+  $("staattab").tBodies[0].innerHTML = STAAT.map(z => `<tr><td>${z.a}</td><td data-l="Schweiz">${mitGlossar(z.ch)}<span class="klein">${z.chq}</span></td><td data-l="EU für ihre Mitglieder">${mitGlossar(z.eu)}<span class="klein">${z.euq}</span></td><td data-l="Mit dem Paket">${mitGlossar(z.paket)}</td></tr>`).join("");
+  $("modelle").innerHTML = WIRTSCHAFT.modelle.map(m => `<div><h3>${m.wer}</h3><dl><div><dt>BIP 2045</dt><dd>${m.bip}</dd></div><div><dt>BIP pro Kopf 2045</dt><dd>${m.kopf}</dd></div></dl><p>${m.band}.</p>${quelle(m.q)}</div>`).join("");
+  $("wirttab").tBodies[0].innerHTML = WIRTSCHAFT.debatte.map(d => `<tr><td>${d.f}</td><td data-l="Befürworter">${d.pro}<span class="klein">${quelle(d.proq)}</span></td><td data-l="Kritiker">${d.con}<span class="klein">${quelle(d.conq)}</span></td></tr>`).join("");
+  $("quellenliste").innerHTML = Object.values(Q).map(q => `<li><a href="${esc(q.u)}">${esc(q.t)}</a></li>`).join("");
+
+  zeichneBibliothek();
+  zeichneSzenario();
+  ausAdresse();
+}

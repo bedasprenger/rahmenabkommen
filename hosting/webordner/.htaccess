@@ -1,0 +1,27 @@
+# Immer verschlüsselt. Die zweite Zeile verhindert eine Endlosschleife, wenn das Hosting HTTPS schon davor beendet.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .css .js
+
+# Falls der Schlüssel versehentlich im Webordner landet, bleibt er gesperrt. Er gehört trotzdem nicht hierher.
+<FilesMatch "(^gemini_key.*|\.zip)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -9,12 +9,13 @@ Konzept und Prototyp für ein Informationsportal zum Paket Schweiz–EU (Bilater
 | `prototyp/` | Eigenständige Seite, `index.html` im Browser öffnen. Kein Build, keine externen Dateien |
 | `prototyp/wirkung.js` | Vergleich der vier Vertragswerke: Stufen, Einstufungen mit Bestimmung, Fälle |
 | `server/szenario-proxy.mjs` | Optional: Gemini-Erklärung bei Fällen und Szenario, der Schlüssel bleibt auf dem Server |
+| `hosting/` | Website für ein Webhosting mit PHP: `ANLEITUNG.md`, `gemini.php`, `.htaccess` und `paket.mjs` zum Bauen |
 
 ## Inhalte ändern
 
 Alle Artikel, Thesen, Glossarbegriffe und Quellen stehen in `prototyp/daten.js`. Der Kopf der Datei erklärt die drei Textsorten. Ein neuer Artikel ist ein neuer Eintrag in `ARTIKEL`. Einstufungen und Fälle zum Vergleich der Verträge stehen in `prototyp/wirkung.js`.
 
-## Mit Gemini starten
+## Mit Gemini lokal starten
 
 ```sh
 GEMINI_API_KEY=... node server/szenario-proxy.mjs

@@ -123,10 +123,12 @@
   addEventListener("keydown", e => { if (e.key === "Escape" && !$("begriff").hidden) schliessen(); });
 
   /* ---------- Optionale KI-Erklärung über den eigenen Proxy ---------- */
+  const kiBereit = KI_ENDPUNKT ? fetch(KI_ENDPUNKT).then(r => r.json()).then(j => j.bereit === true).catch(() => false) : Promise.resolve(false);
   const kiAnbinden = (id, daten, hinweis) => {
     const box = $(id), knopf = box.querySelector("button"), feld = box.querySelector(".kiantwort");
     let anfrage = null;
-    box.hidden = !KI_ENDPUNKT;
+    // Der Knopf erscheint erst, wenn der Server meldet, dass der Schlüssel eingerichtet ist.
+    kiBereit.then(ja => { box.hidden = !ja; });
     knopf.addEventListener("click", async () => {
       const eigene = anfrage = new AbortController();
       knopf.disabled = true; feld.textContent = "Erklärung wird erstellt …";

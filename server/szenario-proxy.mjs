@@ -2,6 +2,7 @@
 //
 //   GEMINI_API_KEY=... node server/szenario-proxy.mjs     → http://localhost:8787
 //
+// Für die Entwicklung und für Server mit Node. Auf dem Webhosting übernimmt hosting/webordner/gemini.php dieselbe Aufgabe.
 // Der Schlüssel bleibt auf dem Server. Der Browser schickt nur die gewählten Weichen
 // oder die Kennung eines Falls, keinen freien Text. So lässt sich der Schlüssel nicht für anderes missbrauchen.
 import { createServer } from "node:http";
@@ -11,7 +12,7 @@ import { runInNewContext } from "node:vm";
 
 const { GEMINI_API_KEY, GEMINI_MODEL = "gemini-3.8-flash", GEMINI_URL = "https://generativelanguage.googleapis.com", PORT = "8787", MAX_PRO_STUNDE = "200" } = process.env;
 
-const ERLAUBT = {
+export const ERLAUBT = {
   bereich: { normal: "Der Rechtsakt fällt in den Bereich des Abkommens.", ausnahme: "Der Rechtsakt fällt unter eine Ausnahme nach Art. 5 Abs. 7. Es besteht keine Übernahmepflicht, das Verfahren endet hier." },
   instanz: { volk: "Das Parlament genehmigt, danach kommt ein fakultatives Referendum zustande.", parlament: "Das Parlament entscheidet, kein Referendum.", bundesrat: "Der Bundesrat entscheidet, per Gesetz ermächtigt." },
   entscheid: { ja: "Die Schweiz stimmt zu. Der Rechtsakt wird übernommen, es gibt keinen Streit.", nein: "Die Schweiz sagt Nein. Der Rechtsakt gilt in der Schweiz nicht. Die EU ruft nach drei Monaten ein Schiedsgericht an." },
@@ -20,7 +21,7 @@ const ERLAUBT = {
   folge: { bleibt: "Die Schweiz bleibt beim Nein. Die EU darf verhältnismässige Ausgleichsmassnahmen ergreifen, wirksam frühestens nach drei Monaten.", folgt: "Die Schweiz übernimmt den Rechtsakt nachträglich in ihrem ordentlichen Verfahren." },
 };
 
-const REGELN = `Du erklärst in höchstens 130 Wörtern und in einfachem Schweizer Hochdeutsch (kein ß) einen Ablauf aus dem Institutionellen Protokoll zum Freizügigkeitsabkommen Schweiz–EU.
+export const REGELN = `Du erklärst in höchstens 130 Wörtern und in einfachem Schweizer Hochdeutsch (kein ß) einen Ablauf aus dem Institutionellen Protokoll zum Freizügigkeitsabkommen Schweiz–EU.
 Verwende nur die unten genannten Fakten. Erfinde keine Zahlen, Beispiele von Sanktionen oder Zitate. Bewerte nicht, ob etwas gut, schlecht oder verfassungswidrig ist, und gib keine Abstimmungsempfehlung. Sage, was offen bleibt. Nur Fliesstext, keine Überschriften.`;
 
 // Gibt nur die Weichen zurück, die auf dem gewählten Weg erreicht werden.
@@ -39,9 +40,9 @@ export function fakten(w) {
 }
 
 // Die Fälle stehen in derselben Datei, die auch der Browser anzeigt. So können sie nicht auseinanderlaufen.
-const { FAELLE, WERKE, EBENEN, STUFEN } = runInNewContext(await readFile(new URL("../prototyp/wirkung.js", import.meta.url), "utf8") + "\n;({ FAELLE, WERKE, EBENEN, STUFEN })");
+export const { FAELLE, WERKE, EBENEN, STUFEN } = runInNewContext(await readFile(new URL("../prototyp/wirkung.js", import.meta.url), "utf8") + "\n;({ FAELLE, WERKE, EBENEN, STUFEN })");
 
-const REGELN_FALL = `Du vergleichst in höchstens 160 Wörtern und in einfachem Schweizer Hochdeutsch (kein ß), wie derselbe erfundene Fall unter vier Vertragswerken zwischen der Schweiz und der EU abläuft. Zeige vor allem, was sich für Bund, Kantone und Gemeinden unterscheidet.
+export const REGELN_FALL = `Du vergleichst in höchstens 160 Wörtern und in einfachem Schweizer Hochdeutsch (kein ß), wie derselbe erfundene Fall unter vier Vertragswerken zwischen der Schweiz und der EU abläuft. Zeige vor allem, was sich für Bund, Kantone und Gemeinden unterscheidet.
 Verwende nur die unten genannten Fakten. Erfinde keine Zahlen, Beispiele von Sanktionen oder Zitate. Bewerte nicht, ob etwas gut, schlecht oder verfassungswidrig ist, und gib keine Abstimmungsempfehlung. Nur Fliesstext, keine Überschriften.`;
 
 export function faktenFall(id) {
@@ -88,6 +89,7 @@ export const server = createServer(async (req, res) => {
       return res.end(inhalt);
     }
     if (pfad !== "/api/szenario") return json(res, 404, { fehler: "Nicht gefunden" });
+    if (req.method === "GET") return json(res, 200, { bereit: Boolean(GEMINI_API_KEY) });
     if (req.method !== "POST") return json(res, 405, { fehler: "Nur POST" });
     if (!GEMINI_API_KEY) return json(res, 503, { fehler: "Kein Schlüssel eingerichtet" });
 

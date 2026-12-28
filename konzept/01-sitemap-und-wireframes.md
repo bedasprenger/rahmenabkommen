@@ -36,7 +36,7 @@ Start  /
     └── Impressum und Datenschutz
 ```
 
-Der Prototyp zeigt alles auf einer Seite. Ausgenommen sind die Referendumsfrage, das Änderungsprotokoll und das Impressum, die nur hier konzipiert sind. Die Adressen der Artikel funktionieren als Anker, zum Beispiel `#beihilfen`.
+Der Prototyp zeigt alles auf einer Seite. Ausgenommen sind die Referendumsfrage und das Änderungsprotokoll, die nur hier konzipiert sind. Im Impressum ist die Kontaktadresse noch offen. Die Adressen der Artikel funktionieren als Anker, zum Beispiel `#beihilfen`.
 
 **Auf jeder Seite:** Navigation mit sieben Einträgen, anklickbare Glossarbegriffe, Stand-Datum, Link zur Quelle beim Zitat, Fusszeile mit «Keine Rechtsberatung, kein amtliches Angebot».
 

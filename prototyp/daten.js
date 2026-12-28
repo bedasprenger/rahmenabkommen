@@ -1,7 +1,12 @@
 // Inhalte des Portals. Texte ändern: nur diese Datei bearbeiten.
 //
+// Grundlage der Vertragsartikel ist der englische Text, nicht die deutsche Fassung im Bundesblatt.
+//
 // Drei Textsorten, strikt getrennt:
-//   wortlaut / verfassung  = amtlicher Text, wörtlich. Auslassungen als […].
+//   wortlaut.en            = englischer Vertragstext, wörtlich. Auslassungen als […].
+//   wortlaut.de            = eigene Übersetzung aus dem Englischen, nicht amtlich.
+//   wortlaut.amtlich / abw = nur bei Abweichung: amtliches Deutsch, wörtlich, und der Unterschied dazu (Redaktion).
+//   verfassung             = amtlicher Text der BV, wörtlich.
 //   klartext / fall        = Redaktion, nicht rechtsverbindlich.
 //   konflikt / vereinbar   = Bewertung Dritter, immer mit Name und Quelle.
 // Glossarbegriffe im Text: [[schluessel|angezeigtes Wort]]
@@ -9,9 +14,12 @@
 const STAND = "28. Dezember 2026";
 
 const Q = {
-  ipfza: { t: "Institutionelles Protokoll zum Freizügigkeitsabkommen (IP-FZA), BBl 2026 3145", u: "https://www.fedlex.admin.ch/eli/fga/2026/3145/de" },
-  aepfza: { t: "Änderungsprotokoll zum Freizügigkeitsabkommen (ÄP-FZA), BBl 2026 3144", u: "https://www.fedlex.admin.ch/eli/fga/2026/3144/de" },
-  beihilfe: { t: "Protokoll über staatliche Beihilfen zum Landverkehrsabkommen, BBl 2026 3150", u: "https://www.fedlex.admin.ch/eli/fga/2026/3150/de" },
+  ipfza: { t: "Institutional Protocol, free movement of persons (IP-FZA), englischer Vertragstext, Rat der EU, Dok. 15927/25 vom 11. Februar 2026", u: "https://data.consilium.europa.eu/doc/document/ST-15927-2025-INIT/en/pdf" },
+  aepfza: { t: "Amending Protocol, free movement of persons (ÄP-FZA), englischer Vertragstext, Rat der EU, Dok. 10566/25 vom 11. Februar 2026", u: "https://data.consilium.europa.eu/doc/document/ST-10566-2025-INIT/en/pdf" },
+  beihilfe: { t: "State Aid Protocol, carriage of goods and passengers by rail and road, englischer Vertragstext, Rat der EU, Dok. 15926/25 vom 11. Februar 2026", u: "https://data.consilium.europa.eu/doc/document/ST-15926-2025-INIT/en/pdf" },
+  ipfzaDe: { t: "IP-FZA, amtliche deutsche Fassung, BBl 2026 3145", u: "https://www.fedlex.admin.ch/eli/fga/2026/3145/de" },
+  aepfzaDe: { t: "ÄP-FZA, amtliche deutsche Fassung, BBl 2026 3144", u: "https://www.fedlex.admin.ch/eli/fga/2026/3144/de" },
+  beihilfeDe: { t: "Beihilfeprotokoll Landverkehr, amtliche deutsche Fassung, BBl 2026 3150", u: "https://www.fedlex.admin.ch/eli/fga/2026/3150/de" },
   bv: { t: "Bundesverfassung, SR 101", u: "https://www.fedlex.admin.ch/eli/cc/1999/404/de" },
   botschaft: { t: "Bundesrat, Botschaft zum Paket Schweiz–EU vom 13. März 2026, BBl 2026 3142", u: "https://www.fedlex.admin.ch/eli/fga/2026/3142/de" },
   brAug: { t: "Bundesrat, Medienmitteilung vom 12. August 2026", u: "https://www.admin.ch/de/newnsb/RGXBxhwg1XgQNouQ96sHx" },
@@ -47,21 +55,21 @@ const THEMEN = {
 };
 
 const GLOSSAR = {
-  dynamisch: { w: "Dynamische Rechtsübernahme", d: "Die laufende Anpassung eines Abkommens an neues EU-Recht im selben Bereich. Der Vertrag nennt es «Integration von Rechtsakten der Union». Jede Übernahme braucht einen Beschluss, dem beide Seiten zustimmen.", s: "Art. 5 IP-FZA", themen: ["demokratie"] },
+  dynamisch: { w: "Dynamische Rechtsübernahme", en: "dynamic alignment", d: "Die laufende Anpassung eines Abkommens an neues EU-Recht im selben Bereich. Der englische Vertragstext spricht von «dynamic alignment», wörtlich dynamischer Angleichung. Jede Übernahme braucht einen Beschluss, dem beide Seiten zustimmen.", s: "Art. 5 und 10 Abs. 3 IP-FZA", themen: ["demokratie"] },
   relevanz: { w: "Relevanz", d: "Ein EU-Rechtsakt ist nur dann zu übernehmen, wenn er in den Bereich des Abkommens fällt und keine Ausnahme greift. Auch bei der Anrufung des Gerichtshofs zählt Relevanz: Die Auslegungsfrage muss für den Streit relevant und für den Entscheid notwendig sein.", s: "Art. 5 Abs. 1 und 7, Art. 10 Abs. 3 IP-FZA", themen: ["demokratie", "gericht"] },
-  ausschuss: { w: "Gemischter Ausschuss", d: "Gremium aus Vertretungen der Schweiz und der EU. Es entscheidet nur im Einvernehmen. Für die Schweiz führt der Bundesrat das Mandat.", s: "Art. 14 FZA, Art. 184 BV", themen: ["demokratie"] },
-  schiedsgericht: { w: "Schiedsgericht", d: "Drei oder fünf Personen. Jede Seite bestellt gleich viele, diese wählen gemeinsam den Vorsitz. Einigen sie sich nicht, bestimmt ihn der Generalsekretär des Ständigen Schiedshofs in Den Haag.", s: "Anlage zum IP-FZA, Art. II.2", themen: ["gericht"] },
-  eugh: { w: "Gerichtshof der EU (EuGH)", d: "Oberstes Gericht der EU mit Sitz in Luxemburg. Im Streitverfahren des Pakets legt er EU-Recht aus, wenn das Schiedsgericht ihn anruft. Den Streit selbst entscheidet das Schiedsgericht.", s: "Art. 10 IP-FZA", themen: ["gericht"] },
-  ausgleich: { w: "Ausgleichsmassnahmen", d: "Gegenmassnahmen, wenn eine Seite einen Schiedsspruch nicht umsetzt. Sie müssen verhältnismässig sein, wirken frühestens drei Monate nach der Ankündigung und nicht rückwirkend. Sie dürfen auch ein anderes Binnenmarktabkommen betreffen.", s: "Art. 11 IP-FZA", themen: ["demokratie", "gericht"] },
-  begriffe: { w: "Unionsrechtliche Begriffe", d: "Rechtsbegriffe, die aus dem EU-Recht stammen und dort eine feste Bedeutung haben, zum Beispiel «Arbeitnehmer». Für sie gilt die Rechtsprechung des EuGH.", s: "Art. 7 Abs. 2 IP-FZA", themen: ["gericht"] },
+  ausschuss: { w: "Gemischter Ausschuss", en: "Joint Committee", d: "Gremium aus Vertretungen der Schweiz und der EU. Es entscheidet nur im Einvernehmen. Für die Schweiz führt der Bundesrat das Mandat.", s: "Art. 14 FZA, Art. 184 BV", themen: ["demokratie"] },
+  schiedsgericht: { w: "Schiedsgericht", en: "arbitral tribunal", d: "Drei oder fünf Personen. Jede Seite bestellt gleich viele, diese wählen gemeinsam den Vorsitz. Einigen sie sich nicht, bestimmt ihn der Generalsekretär des Ständigen Schiedshofs in Den Haag.", s: "Anlage zum IP-FZA, Art. II.2", themen: ["gericht"] },
+  eugh: { w: "Gerichtshof der EU (EuGH)", en: "Court of Justice of the European Union", d: "Oberstes Gericht der EU mit Sitz in Luxemburg. Im Streitverfahren des Pakets legt er EU-Recht aus, wenn das Schiedsgericht ihn anruft. Den Streit selbst entscheidet das Schiedsgericht.", s: "Art. 10 IP-FZA", themen: ["gericht"] },
+  ausgleich: { w: "Ausgleichsmassnahmen", en: "compensatory measures", d: "Gegenmassnahmen, wenn eine Seite einen Schiedsspruch nicht umsetzt. Sie müssen verhältnismässig sein, wirken frühestens drei Monate nach der Ankündigung und nicht rückwirkend. Sie dürfen auch ein anderes Binnenmarktabkommen betreffen.", s: "Art. 11 IP-FZA", themen: ["demokratie", "gericht"] },
+  begriffe: { w: "Unionsrechtliche Begriffe", en: "concepts of Union law", d: "Rechtsbegriffe, die aus dem EU-Recht stammen und dort eine feste Bedeutung haben, zum Beispiel «Arbeitnehmer». Für sie gilt die Rechtsprechung des EuGH.", s: "Art. 7 Abs. 2 IP-FZA", themen: ["gericht"] },
   fakultativ: { w: "Fakultatives Referendum", d: "Abstimmung, wenn 50 000 Stimmberechtigte oder acht Kantone sie innert 100 Tagen verlangen. Es zählt nur das Volksmehr.", s: "Art. 141 BV", themen: ["demokratie", "foederalismus"] },
   obligatorisch: { w: "Obligatorisches Referendum", d: "Abstimmung, die immer stattfindet. Nötig ist die Mehrheit von Volk und Ständen.", s: "Art. 140 BV", themen: ["demokratie", "foederalismus"] },
   suigeneris: { w: "Referendum sui generis", d: "Obligatorisches Referendum für einen Staatsvertrag, obwohl die Verfassung es nicht ausdrücklich vorsieht. So geschehen 1920 (Völkerbund), 1972 (Freihandelsabkommen) und 1992 (EWR). Ob es heute zulässig oder geboten ist, ist umstritten.", s: "Botschaft Ziff. 4.2.2.1.3", themen: ["demokratie", "foederalismus"] },
   staendemehr: { w: "Ständemehr", d: "Mehrheit der Kantone, in denen das Volk zugestimmt hat. Es gilt zusätzlich zum Volksmehr, etwa bei jeder Verfassungsänderung.", s: "Art. 140 und 142 BV", themen: ["foederalismus", "demokratie"] },
   schubert: { w: "Schubert-Praxis", d: "Hat das Parlament bewusst ein Gesetz erlassen, das einem Staatsvertrag widerspricht, wendet das Bundesgericht ausnahmsweise das Gesetz an. Ob das auch für die Personenfreizügigkeit gilt, ist nicht gefestigt.", s: "Botschaft Ziff. 4.1", themen: ["gericht"] },
-  beihilfe: { w: "Staatliche Beihilfe", d: "Vorteil aus staatlichen Mitteln für bestimmte Unternehmen, der den Wettbewerb verfälschen kann. Beispiele: Subvention, Garantie, Steuererlass.", s: "Art. 3 Beihilfeprotokoll", themen: ["beihilfen"] },
+  beihilfe: { w: "Staatliche Beihilfe", en: "State aid", d: "Vorteil aus staatlichen Mitteln für bestimmte Unternehmen, der den Wettbewerb verfälschen kann. Beispiele: Subvention, Garantie, Steuererlass.", s: "Art. 3 Beihilfeprotokoll", themen: ["beihilfen"] },
   supranational: { w: "Supranational", d: "Überstaatlich. Unabhängige Organe können mit Mehrheit entscheiden, und ihre Entscheide gelten direkt für Einzelne. Der Beitritt zu einer solchen Gemeinschaft braucht in der Schweiz Volks- und Ständemehr.", s: "Art. 140 Abs. 1 Bst. b BV", themen: ["demokratie", "foederalismus"] },
-  nonregression: { w: "Non-Regression", d: "Rückschrittsklausel. Neues EU-Entsenderecht wird nicht übernommen, wenn es den vereinbarten Schutz entsandter Arbeitnehmender bedeutend schwächen würde.", s: "Art. 5j FZA (neu)", themen: ["lohnschutz"] },
+  nonregression: { w: "Non-Regression", en: "non-regression", d: "Rückschrittsklausel. Neues EU-Entsenderecht wird nicht übernommen, soweit es den vereinbarten Schutz entsandter Arbeitnehmender spürbar schwächen würde.", s: "Art. 5j FZA (neu)", themen: ["lohnschutz"] },
   konkordanz: { w: "Konkordanz", d: "Politische Praxis, die grossen Kräfte an der Regierung zu beteiligen und Kompromisse zu suchen. Sie steht nicht als Regel in der Verfassung.", s: "Politische Praxis", themen: ["demokratie"] },
 };
 
@@ -74,13 +82,21 @@ const ARTIKEL = [
     themen: ["demokratie", "foederalismus"],
     vorlaeufer: "Entwurf 2018: Art. 5, 13 und 14 InstA, mit denselben Fristen von zwei Jahren und einem weiteren Jahr bei einem Referendum.",
     wortlaut: [
-      { s: "Art. 5 Abs. 1 IP-FZA", t: "Zur Gewährleistung der Rechtssicherheit und der Homogenität des Rechts im Bereich betreffend den Binnenmarkt, an dem die Schweiz durch das Abkommen teilnimmt, sorgen die Schweiz und die Union dafür, dass die in den Bereich des Abkommens fallenden Rechtsakte der Union nach ihrer Verabschiedung so rasch wie möglich in das Abkommen integriert werden." },
-      { s: "Art. 5 Abs. 2 IP-FZA", t: "Rechtsakte der Union, die gemäss Absatz 4 des vorliegenden Artikels in das Abkommen integriert werden, werden durch ihre Integration Teil der Schweizer Rechtsordnung, gegebenenfalls vorbehaltlich der vom Gemischten Ausschuss beschlossenen Anpassungen." },
-      { s: "Art. 6 Abs. 2 IP-FZA", t: "Erfordert der Beschluss gemäss Artikel 5 Absatz 4 die Erfüllung verfassungsrechtlicher Verpflichtungen seitens der Schweiz, um Rechtsverbindlichkeit zu erlangen, so verfügt die Schweiz ab dem Zeitpunkt der Mitteilung gemäss Absatz 1 des vorliegenden Artikels über eine Frist von höchstens zwei Jahren, wobei sich diese Frist im Falle eines Referendums um ein Jahr verlängert." },
+      { s: "Art. 5 Abs. 1 IP-FZA",
+        en: "In order to guarantee legal certainty and the homogeneity of the law in the field related to the internal market in which Switzerland participates by virtue of the Agreement, Switzerland and the Union shall ensure that legal acts of the Union adopted in the field covered by the Agreement are integrated into the Agreement as quickly as possible after their adoption.",
+        de: "Um Rechtssicherheit und einheitliches Recht in dem Bereich des Binnenmarkts zu gewährleisten, an dem die Schweiz aufgrund des Abkommens teilnimmt, stellen die Schweiz und die Union sicher, dass Rechtsakte der Union, die im Bereich des Abkommens erlassen werden, nach ihrem Erlass so rasch wie möglich in das Abkommen integriert werden." },
+      { s: "Art. 5 Abs. 2 IP-FZA",
+        en: "Legal acts of the Union integrated into the Agreement in accordance with paragraph 4 of this Article shall be, by their integration into the Agreement, part of the legal order of Switzerland subject, as the case may be, to the adaptations decided upon by the Joint Committee.",
+        de: "Rechtsakte der Union, die nach Absatz 4 dieses Artikels in das Abkommen integriert werden, sind durch ihre Integration in das Abkommen Teil der Rechtsordnung der Schweiz, gegebenenfalls mit den Anpassungen, die der Gemischte Ausschuss beschlossen hat." },
+      { s: "Art. 6 Abs. 2 IP-FZA",
+        en: "Where the decision referred to in Article 5(4) requires Switzerland to fulfil constitutional obligations in order to become binding, Switzerland shall have a time limit of two years maximum from the date of the information provided for in paragraph 1 of this Article, except where a referendum procedure is launched, in which case that time limit shall be extended by one year.",
+        de: "Muss die Schweiz verfassungsrechtliche Pflichten erfüllen, damit der Beschluss nach Artikel 5 Absatz 4 verbindlich wird, so hat sie dafür höchstens zwei Jahre Zeit ab der Mitteilung nach Absatz 1 dieses Artikels. Wird ein Referendumsverfahren eingeleitet, so verlängert sich diese Frist um ein Jahr.",
+        amtlich: "im Falle eines Referendums",
+        abw: "Englisch knüpft die Verlängerung an den Start des Verfahrens («where a referendum procedure is launched»). Das amtliche Deutsch lässt offen, ab wann ein solcher Fall vorliegt." },
     ],
     wq: "ipfza",
     klartext: [
-      "Erlässt die EU neues Recht im Bereich des Abkommens, sollen beide Seiten es so rasch wie möglich übernehmen. Das ist eine Pflicht, kein Automatismus.",
+      "Erlässt die EU neues Recht im Bereich des Abkommens, müssen beide Seiten dafür sorgen, dass es so rasch wie möglich ins Abkommen kommt. Jede Übernahme braucht aber einen eigenen Beschluss (Art. 5 Abs. 4).",
       "Die Übernahme beschliesst der [[ausschuss|Gemischte Ausschuss]], in dem die Schweiz mitentscheidet. Danach gilt der EU-Rechtsakt in der Schweiz direkt, ohne eigenes Schweizer Gesetz.",
       "Braucht es dafür das Parlament, hat die Schweiz höchstens zwei Jahre Zeit, mit Referendum drei. Bis dahin gilt der Beschluss vorläufig, ausser die Schweiz begründet, warum das nicht möglich ist (Art. 6 Abs. 3). Einige Bereiche sind ausgenommen, etwa Teile des Lohnschutzes (Art. 5 Abs. 7).",
     ],
@@ -102,11 +118,11 @@ const ARTIKEL = [
       schritte: [
         "Die EU ändert eine Richtlinie zur Personenfreizügigkeit. Der Gemischte Ausschuss beschliesst die Übernahme mit Zustimmung der Schweizer Delegation.",
         "Weil ein Bundesgesetz angepasst werden muss, entscheidet das Parlament. Es stimmt zu, das Referendum kommt zustande, das Volk sagt Nein.",
-        "Der Rechtsakt tritt für die Schweiz nicht in Kraft. Auch ein Schiedsspruch könnte ihn nicht von selbst in Kraft setzen.",
+        "Der Beschluss tritt erst in Kraft, wenn die Schweiz den Abschluss ihres Verfahrens meldet (Art. 6 Abs. 4 und 5). Nach einem Nein bleibt diese Meldung aus.",
         "Die EU kann ein [[schiedsgericht|Schiedsgericht]] anrufen. Stellt es eine Vertragsverletzung fest und bleibt die Schweiz beim Nein, darf die EU verhältnismässige Ausgleichsmassnahmen ergreifen.",
       ],
       offen: "Wie stark mögliche Massnahmen vor einer Abstimmung ins Gewicht fallen, weiss heute niemand. Hier trennen sich die beiden Thesen.",
-      q: "botschaft", ziff: "Ziff. 2.1.6.2.8",
+      q: "ipfza", ziff: "Art. 5, 6, 10 und 11",
     },
   },
   {
@@ -117,9 +133,15 @@ const ARTIKEL = [
     themen: ["gericht"],
     vorlaeufer: "Entwurf 2018: Art. 10 InstA, ebenfalls mit Konsultation, Schiedsgericht und Anrufung des EuGH.",
     wortlaut: [
-      { s: "Art. 10 Abs. 2 IP-FZA", t: "Gelingt es dem Gemischten Ausschuss innerhalb einer Frist von drei Monaten ab dem Tag, an dem er mit der Angelegenheit befasst wurde, nicht, eine Lösung für die Schwierigkeiten gemäss Absatz 1 des vorliegenden Artikels zu finden, so kann jede Vertragspartei verlangen, dass ein Schiedsgericht die Streitigkeit nach den in der Anlage festgelegten Regeln entscheidet." },
-      { s: "Art. 10 Abs. 3 IP-FZA", t: "Wirft die Streitigkeit eine Frage betreffend die Auslegung oder Anwendung einer Bestimmung gemäss Artikel 7 Absatz 2 auf und ist die Auslegung dieser Bestimmung für die Streitbeilegung relevant und für seine Entscheidungsfindung notwendig, so legt das Schiedsgericht diese Frage dem Gerichtshof der Europäischen Union vor. […]" },
-      { s: "Art. 10 Abs. 4 Bst. a IP-FZA", t: "[Legt das Schiedsgericht dem Gerichtshof der Europäischen Union eine Frage gemäss Absatz 3 vor:] so ist die Entscheidung des Gerichtshofs der Europäischen Union für das Schiedsgericht bindend;" },
+      { s: "Art. 10 Abs. 2 IP-FZA",
+        en: "If the Joint Committee is not able to find a solution to the difficulty referred to in paragraph 1 of this Article within three months of the date on which the difficulty was submitted to it, either of the Contracting Parties may request that an arbitral tribunal settle the dispute in accordance with the rules laid down in the Appendix.",
+        de: "Findet der Gemischte Ausschuss innert drei Monaten, nachdem ihm die Schwierigkeit nach Absatz 1 dieses Artikels unterbreitet wurde, keine Lösung, so kann jede Vertragspartei verlangen, dass ein Schiedsgericht den Streit nach den Regeln in der Anlage beilegt." },
+      { s: "Art. 10 Abs. 3 IP-FZA",
+        en: "Where the dispute raises a question concerning the interpretation or application of a provision referred to in Article 7(2), and if the interpretation of that provision is relevant to the settlement of the dispute and necessary to enable it to decide, the arbitral tribunal shall refer that question to the Court of Justice of the European Union. […]",
+        de: "Wirft der Streit eine Frage zur Auslegung oder Anwendung einer Bestimmung nach Artikel 7 Absatz 2 auf und ist deren Auslegung für die Beilegung des Streits relevant und für den Entscheid des Schiedsgerichts notwendig, so muss das Schiedsgericht diese Frage dem Gerichtshof der Europäischen Union vorlegen. […]" },
+      { s: "Art. 10 Abs. 4 Bst. a IP-FZA",
+        en: "Where the arbitral tribunal refers a question to the Court of Justice of the European Union pursuant to paragraph 3: (a) the ruling of the Court of Justice of the European Union shall be binding on the arbitral tribunal; […]",
+        de: "Legt das Schiedsgericht dem Gerichtshof der Europäischen Union eine Frage nach Absatz 3 vor, so gilt: a) Das Urteil des Gerichtshofs ist für das Schiedsgericht bindend. […]" },
     ],
     wq: "ipfza",
     klartext: [
@@ -160,8 +182,12 @@ const ARTIKEL = [
     themen: ["gericht"],
     vorlaeufer: "Entwurf 2018: Art. 4 InstA mit demselben Grundsatz.",
     wortlaut: [
-      { s: "Art. 7 Abs. 2 IP-FZA", t: "Die Rechtsakte der Union, auf die im Abkommen Bezug genommen wird, und die Bestimmungen des Abkommens, soweit ihre Anwendung unionsrechtliche Begriffe impliziert, werden gemäss der vor oder nach der Unterzeichnung des Abkommens ergangenen Rechtsprechung des Gerichtshofs der Europäischen Union ausgelegt und angewandt." },
-      { s: "Art. 12 Abs. 1 IP-FZA", t: "Um eine homogene Auslegung zu fördern, einigen sich das Schweizerische Bundesgericht und der Gerichtshof der Europäischen Union auf einen Dialog und dessen Modalitäten." },
+      { s: "Art. 7 Abs. 2 IP-FZA",
+        en: "The legal acts of the Union to which reference is made in the Agreement and, to the extent that their application involves concepts of Union law, the provisions of the Agreement shall be interpreted and applied in accordance with the case law of the Court of Justice of the European Union, prior or subsequent to the signature of the Agreement.",
+        de: "Die Rechtsakte der Union, auf die das Abkommen verweist, sind gemäss der Rechtsprechung des Gerichtshofs der Europäischen Union auszulegen und anzuwenden, ob sie vor oder nach der Unterzeichnung des Abkommens ergangen ist. Dasselbe gilt für die Bestimmungen des Abkommens, soweit ihre Anwendung Begriffe des Unionsrechts betrifft." },
+      { s: "Art. 12 Abs. 1 IP-FZA",
+        en: "To promote homogeneous interpretation, the Swiss Federal Supreme Court and the Court of Justice of the European Union shall agree on a dialogue and the modalities thereof.",
+        de: "Um eine einheitliche Auslegung zu fördern, vereinbaren das Schweizerische Bundesgericht und der Gerichtshof der Europäischen Union einen Dialog und dessen Modalitäten." },
     ],
     wq: "ipfza",
     klartext: [
@@ -186,7 +212,7 @@ const ARTIKEL = [
         "Heute kann das Bundesgericht aus triftigen Gründen abweichen. Neu verpflichtet der Vertrag dazu, auch dem neueren Urteil zu folgen, soweit der Begriff unionsrechtlich ist.",
       ],
       offen: "Wie viel Raum der besondere Zweck des Abkommens für Abweichungen lässt, müsste die Praxis zeigen.",
-      q: "botschaft", ziff: "Ziff. 2.1.6.3.1",
+      q: ["ipfza", "botschaft"], ziff: "Ziff. 2.1.6.3.1 (zur heutigen Praxis)",
     },
   },
   {
@@ -197,14 +223,20 @@ const ARTIKEL = [
     themen: ["beihilfen", "foederalismus", "gericht"],
     vorlaeufer: "Entwurf 2018: Art. 8A bis 8C InstA. Das Paket regelt Beihilfen nicht mehr übergreifend, sondern in drei Abkommen: Landverkehr, Luftverkehr und Strom.",
     wortlaut: [
-      { s: "Art. 3 Abs. 1", t: "Soweit im Abkommen nicht etwas anderes bestimmt ist, sind staatliche oder aus staatlichen Mitteln durch die Schweiz oder einen Mitgliedstaat der Union gewährte Beihilfen gleich welcher Art, die durch die Begünstigung bestimmter Unternehmen oder Produktionszweige den Wettbewerb verfälschen oder zu verfälschen drohen, mit dem ordnungsgemässen Funktionieren des Binnenmarkts unvereinbar, soweit sie den Handel zwischen den Vertragsparteien im Geltungsbereich des Abkommens beeinträchtigen." },
-      { s: "Art. 4 Abs. 3", t: "Zur Durchführung dieses Protokolls richtet die Schweiz innerhalb von fünf Jahren nach Inkrafttreten dieses Protokolls ein System zur Überwachung staatlicher Beihilfen ein, das jederzeit ein Mass an Überwachung und Durchsetzung sicherstellt, das dem in der Union gemäss Absatz 2 angewendeten gleichwertig ist, und behält dieses System bei; […]" },
-      { s: "Art. 4 Abs. 4", t: "Im Einklang mit der verfassungsmässigen Zuständigkeitsordnung der Schweiz gilt Absatz 3 Buchstabe b Ziffern iii und iv nicht für Akte der Schweizerischen Bundesversammlung oder des Schweizerischen Bundesrats." },
+      { s: "Art. 3 Abs. 1",
+        en: "Save as otherwise provided in the Agreement, any aid granted by Switzerland or by a Member State of the Union, or through State resources in any form whatsoever, which distorts or threatens to distort competition by favouring certain undertakings or the production of certain goods shall, in so far as it affects trade between the Contracting Parties within the scope of the Agreement, be incompatible with the proper functioning of the internal market.",
+        de: "Soweit das Abkommen nichts anderes vorsieht, ist jede Beihilfe, die von der Schweiz, von einem Mitgliedstaat der Union oder in irgendeiner Form aus staatlichen Mitteln gewährt wird und die durch Begünstigung bestimmter Unternehmen oder der Produktion bestimmter Güter den Wettbewerb verfälscht oder zu verfälschen droht, mit dem ordnungsgemässen Funktionieren des Binnenmarkts unvereinbar, soweit sie im Geltungsbereich des Abkommens den Handel zwischen den Vertragsparteien beeinträchtigt." },
+      { s: "Art. 4 Abs. 3",
+        en: "For the purposes of the implementation of this Protocol, Switzerland shall, within five years of the entry into force of this Protocol, establish and maintain a State aid surveillance system that ensures at all times a level of surveillance and enforcement equivalent to that applied in the Union, as set out in paragraph 2, […]",
+        de: "Zur Umsetzung dieses Protokolls richtet die Schweiz innert fünf Jahren nach dessen Inkrafttreten ein System zur Überwachung staatlicher Beihilfen ein und erhält es aufrecht. Es muss jederzeit ein Mass an Überwachung und Durchsetzung sicherstellen, das dem in der Union nach Absatz 2 angewandten gleichwertig ist. […]" },
+      { s: "Art. 4 Abs. 4",
+        en: "In accordance with Switzerland's constitutional order of competences, paragraph 3, point (b)(iii) and (iv), does not apply to acts of the Swiss Federal Assembly or of the Swiss Federal Council.",
+        de: "Gemäss der verfassungsrechtlichen Zuständigkeitsordnung der Schweiz gilt Absatz 3 Buchstabe b Ziffern iii und iv [Anfechtung vor Gericht und Rückforderung] nicht für Akte der Bundesversammlung oder des Bundesrats." },
     ],
     wq: "beihilfe",
     klartext: [
       "[[beihilfe|Staatliche Beihilfen]], die den Wettbewerb verfälschen und den Handel mit der EU beeinträchtigen, sind im Geltungsbereich grundsätzlich unzulässig. Es gibt Ausnahmen, etwa für den Service public und für kleine Beträge.",
-      "Die Schweiz baut innert fünf Jahren eine eigene, unabhängige Aufsicht auf. Vorgesehen ist eine Kammer der Wettbewerbskommission. Die EU-Kommission überwacht die Schweiz hier nicht direkt.",
+      "Die Schweiz baut innert fünf Jahren eine eigene, unabhängige Aufsicht auf. Der Bundesrat will dafür eine Kammer der Wettbewerbskommission schaffen. Die EU-Kommission überwacht die Schweiz hier nicht direkt.",
       "Beihilfen von Parlament und Bundesrat kann die Aufsicht nicht direkt anfechten, wohl aber deren Anwendung durch andere Behörden im Einzelfall (Art. 4 Abs. 5).",
     ],
     verfassung: [
@@ -229,7 +261,7 @@ const ARTIKEL = [
         "In letzter Instanz entscheidet das Bundesgericht. Es kann die Rückzahlung mit Zins anordnen.",
       ],
       offen: "Ob die Hilfe als Abgeltung des öffentlichen Verkehrs zulässig wäre (Art. 3 Abs. 2 Bst. c), hängt von den Einzelheiten ab.",
-      q: "botschaft", ziff: "Ziff. 2.2.8 und 2.2.12.2.2",
+      q: ["beihilfe", "botschaft"], ziff: "Ziff. 2.2.8 und 2.2.12.2.2 (geplante Umsetzung in der Schweiz)",
     },
   },
   {
@@ -240,8 +272,14 @@ const ARTIKEL = [
     themen: ["demokratie", "gericht"],
     vorlaeufer: "Entwurf 2018: Art. 10 Abs. 6 InstA sah Ausgleichsmassnahmen bis zur teilweisen oder vollständigen Suspendierung betroffener Abkommen vor.",
     wortlaut: [
-      { s: "Art. 11 Abs. 1 IP-FZA (Auszug)", t: "[…] kann diese andere Vertragspartei im Rahmen des Abkommens oder eines anderen bilateralen Abkommens in den Bereichen betreffend den Binnenmarkt, an denen die Schweiz teilnimmt, verhältnismässige Ausgleichsmassnahmen (im Folgenden «Ausgleichsmassnahmen») ergreifen, um ein mögliches Ungleichgewicht zu beheben. […] Diese Ausgleichsmassnahmen werden drei Monate nach der Notifikation wirksam." },
-      { s: "Art. 11 Abs. 4 IP-FZA", t: "Ausgleichsmassnahmen gelten nicht rückwirkend. Insbesondere bleiben die bereits vor dem Wirksamwerden der Ausgleichsmassnahmen erworbenen Rechte und Pflichten von Privatpersonen und Wirtschaftsakteuren unberührt." },
+      { s: "Art. 11 Abs. 1 IP-FZA (Auszug)",
+        en: "[…] that other Contracting Party may adopt proportionate compensatory measures within the framework of the Agreement or of any other bilateral agreement in the fields related to the internal market in which Switzerland participates […] in order to remedy a potential imbalance. […] Those compensatory measures shall take effect three months from the date of the notification.",
+        de: "[…] so kann diese andere Vertragspartei im Rahmen des Abkommens oder jedes anderen bilateralen Abkommens in den Bereichen des Binnenmarkts, an denen die Schweiz teilnimmt, verhältnismässige Ausgleichsmassnahmen ergreifen […], um ein mögliches Ungleichgewicht zu beheben. […] Diese Ausgleichsmassnahmen werden drei Monate nach dem Datum der Notifikation wirksam.",
+        amtlich: "verhältnismässige Ausgleichsmassnahmen",
+        abw: "Englisch unterscheidet zwei Dinge: «compensatory measures» nach einem nicht umgesetzten Schiedsspruch (Art. 11) und «rebalancing measures» als Antwort auf Schutzmassnahmen (Art. 14a FZA). Das amtliche Deutsch nennt beides «Ausgleichsmassnahmen»." },
+      { s: "Art. 11 Abs. 4 IP-FZA",
+        en: "Compensatory measures shall not have retroactive effect. In particular, the rights and obligations already acquired by individuals and economic operators before the compensatory measures take effect shall be preserved.",
+        de: "Ausgleichsmassnahmen wirken nicht rückwirkend. Insbesondere bleiben Rechte und Pflichten gewahrt, die Einzelpersonen und Wirtschaftsakteure erworben haben, bevor die Ausgleichsmassnahmen wirksam werden." },
     ],
     wq: "ipfza",
     klartext: [
@@ -280,13 +318,17 @@ const ARTIKEL = [
     themen: ["lohnschutz", "demokratie"],
     vorlaeufer: "Entwurf 2018: Protokoll 1 InstA liess bereits vier Arbeitstage Voranmeldung, Kautionen und Dokumentenpflichten zu. Der Lohnschutz blieb trotzdem einer der offenen Punkte, an denen der Abschluss 2021 scheiterte. Neu im Paket ist die Rückschrittsklausel.",
     wortlaut: [
-      { s: "Art. 5j Abs. 1 FZA (neu)", t: "Um das zum Zeitpunkt des Inkrafttretens des Änderungsprotokolls zwischen der Schweiz und der EU in diesem Abkommen vereinbarte Schutzniveau für entsandte Arbeitnehmende aufrechtzuerhalten, werden Änderungen der Richtlinien 96/71/EG […] und 2014/67/EU […] des Europäischen Parlaments und des Rates oder neue Rechtsakte der Union im Bereich der Entsendung von Arbeitnehmern, ungeachtet von Artikel 5 des Institutionellen Protokolls zu diesem Abkommen, nicht in das Abkommen übernommen, wenn dadurch das Schutzniveau für die entsandten Arbeitnehmenden in Bezug auf die Arbeits- und Beschäftigungsbedingungen, insbesondere Entlohnung und Spesen, bedeutend geschwächt oder verringert würde." },
+      { s: "Art. 5j Abs. 1 FZA (neu)",
+        en: "In order to maintain the level of protection of posted workers as agreed between Switzerland and the Union in this Agreement at the time of the entry into force of the Amending Protocol, amendments to Directives 96/71/EC and 2014/67/EU of the European Parliament and of the Council or new legal acts of the Union in the area of posting of workers shall, notwithstanding Article 5 of the Institutional Protocol to this Agreement, not be integrated into this Agreement to the extent that their effect would be to meaningfully weaken or reduce the level of protection of posted workers with regard to the terms and conditions of employment, notably remuneration and allowances.",
+        de: "Um das Schutzniveau für entsandte Arbeitnehmende zu erhalten, das die Schweiz und die Union in diesem Abkommen im Zeitpunkt des Inkrafttretens des Änderungsprotokolls vereinbart haben, werden Änderungen der Richtlinien 96/71/EG und 2014/67/EU des Europäischen Parlaments und des Rates oder neue Rechtsakte der Union zur Entsendung von Arbeitnehmenden ungeachtet von Artikel 5 des Institutionellen Protokolls zu diesem Abkommen insoweit nicht in dieses Abkommen integriert, als sie das Schutzniveau entsandter Arbeitnehmender bei den Arbeits- und Beschäftigungsbedingungen, namentlich bei Entlöhnung und Zulagen, spürbar schwächen oder verringern würden.",
+        amtlich: "wenn dadurch das Schutzniveau […] insbesondere Entlohnung und Spesen, bedeutend geschwächt oder verringert würde",
+        abw: "Englisch nimmt neues EU-Recht nur so weit aus, wie es den Schutz schwächt («to the extent that»). Das amtliche Deutsch sagt «wenn», was auch den ganzen Rechtsakt meinen kann. «Allowances» umfasst nach üblichem Sprachgebrauch auch Zulagen, «Spesen» ist enger." },
     ],
     wq: "aepfza",
     klartext: [
-      "Neues EU-Recht zur Entsendung wird nicht übernommen, wenn es den vereinbarten Schutz bedeutend schwächt ([[nonregression|Non-Regression]]).",
+      "Neues EU-Recht zur Entsendung wird nicht übernommen, soweit es den vereinbarten Schutz spürbar schwächt ([[nonregression|Non-Regression]]).",
       "Weitere Ausnahmen sichern eine Voranmeldefrist von höchstens vier Arbeitstagen, Kautionen für säumige Firmen und Nachweise gegen Scheinselbstständigkeit. Heute beträgt die Frist acht Kalendertage.",
-      "Für die EU-Spesenregelung gibt es keine Ausnahme. Die Schweiz will den Spielraum bei der Umsetzung nutzen.",
+      "Für die EU-Spesenregelung gibt es keine Ausnahme. Der Bundesrat will den Spielraum bei der Umsetzung nutzen.",
     ],
     verfassung: [
       { s: "Art. 110 Abs. 1 BV", t: "Der Bund kann Vorschriften erlassen über: […] den Schutz der Arbeitnehmerinnen und Arbeitnehmer; […] die Allgemeinverbindlicherklärung von Gesamtarbeitsverträgen.", b: "Diese Kompetenz bleibt. Der Vertrag setzt ihr im Bereich der Entsendung einen Rahmen." },
@@ -302,9 +344,9 @@ const ARTIKEL = [
       schritte: [
         "Die EU senkt die Anforderungen an die Vergütung von Spesen bei Entsendungen.",
         "Die Schweiz macht im Gemischten Ausschuss geltend, dass die Rückschrittsklausel greift.",
-        "Ist die EU anderer Meinung, kann das Schiedsgericht entscheiden, ob der Schutz «bedeutend» geschwächt würde. Beurteilt wird das Schutzniveau als Ganzes (Art. 5j Abs. 2).",
+        "Ist die EU anderer Meinung, kann das Schiedsgericht entscheiden, ob der Schutz spürbar («meaningfully») geschwächt würde. Beurteilt wird das Schutzniveau als Ganzes (Art. 5j Abs. 2).",
       ],
-      offen: "Ab wann eine Schwächung «bedeutend» ist, lässt der Vertrag offen.",
+      offen: "Ab wann eine Schwächung spürbar ist, lässt der Vertrag offen.",
       q: "aepfza", ziff: "Art. 5g bis 5j",
     },
   },
@@ -316,13 +358,21 @@ const ARTIKEL = [
     themen: ["zuwanderung", "demokratie", "gericht"],
     vorlaeufer: "Die Unionsbürgerrichtlinie war 2021 ein zentraler Streitpunkt. Das Paket übernimmt sie teilweise und mit Ausnahmen.",
     wortlaut: [
-      { s: "Art. 14a Abs. 1 FZA (neu)", t: "Bei schwerwiegenden wirtschaftlichen oder sozialen Problemen, die auf die Anwendung dieses Abkommens zurückzuführen sind, tritt der Gemischte Ausschuss auf Antrag einer Vertragspartei zusammen, um geeignete Schutzmassnahmen zu prüfen. […]" },
-      { s: "Art. 14a Abs. 3 FZA (neu)", t: "Falls das Schiedsgericht entscheidet, dass die vorgebrachten Probleme nachgewiesen auf die Anwendung dieses Abkommens zurückzuführen sind, kann die ersuchende Vertragspartei geeignete Schutzmassnahmen ergreifen, um diese Probleme zu beheben. […]" },
+      { s: "Art. 14a Abs. 1 FZA (neu)",
+        en: "In the event of serious economic or social difficulties caused by the application of this Agreement, the Joint Committee shall meet, at the request of either Contracting Party, to examine appropriate measures to remedy the situation. […]",
+        de: "Bei ernsthaften wirtschaftlichen oder sozialen Schwierigkeiten, die durch die Anwendung dieses Abkommens verursacht werden, tritt der Gemischte Ausschuss auf Antrag einer der Vertragsparteien zusammen, um geeignete Massnahmen zur Behebung der Lage zu prüfen. […]",
+        amtlich: "um geeignete Schutzmassnahmen zu prüfen",
+        abw: "Englisch spricht von «measures to remedy the situation», also von Massnahmen zur Behebung der Lage. Das amtliche Deutsch nennt sie «Schutzmassnahmen» und lässt den Zweck in diesem Satz weg." },
+      { s: "Art. 14a Abs. 3 FZA (neu)",
+        en: "If the arbitral tribunal decides that the alleged difficulties have been proven and are caused by the application of this Agreement, the requesting Contracting Party may adopt appropriate measures in order to remedy those difficulties. […]",
+        de: "Entscheidet das Schiedsgericht, dass die geltend gemachten Schwierigkeiten nachgewiesen sind und durch die Anwendung dieses Abkommens verursacht werden, so kann die antragstellende Vertragspartei geeignete Massnahmen ergreifen, um diese Schwierigkeiten zu beheben. […]",
+        amtlich: "dass die vorgebrachten Probleme nachgewiesen auf die Anwendung dieses Abkommens zurückzuführen sind",
+        abw: "Englisch nennt zwei Bedingungen: Die Schwierigkeiten müssen nachgewiesen und durch das Abkommen verursacht sein. Das amtliche Deutsch zieht beides zusammen, der Nachweis bezieht sich dort auf die Ursache." },
     ],
     wq: "aepfza",
     klartext: [
-      "Entstehen durch die Personenfreizügigkeit schwerwiegende Probleme, kann die Schweiz Schutzmassnahmen verlangen.",
-      "Einigt man sich nicht innert 60 Tagen, kann die Schweiz bei schwerwiegenden wirtschaftlichen Problemen das [[schiedsgericht|Schiedsgericht]] anrufen. Gibt es ihr recht, darf sie handeln, die EU darf im Gegenzug ausgleichen.",
+      "Entstehen durch die Personenfreizügigkeit ernsthafte wirtschaftliche oder soziale Schwierigkeiten, kann die Schweiz im [[ausschuss|Gemischten Ausschuss]] Massnahmen verlangen.",
+      "Einigt man sich nicht innert 60 Tagen, kann die Schweiz bei ernsthaften wirtschaftlichen Schwierigkeiten das [[schiedsgericht|Schiedsgericht]] anrufen. Gibt es ihr recht, darf sie handeln, die EU darf im Gegenzug ausgleichen.",
     ],
     verfassung: [
       { s: "Art. 121a Abs. 1 BV", t: "Die Schweiz steuert die Zuwanderung von Ausländerinnen und Ausländern eigenständig.", b: "Streitpunkt ist, ob die Personenfreizügigkeit in der neuen Form damit vereinbar ist." },
@@ -341,10 +391,10 @@ const ARTIKEL = [
       schritte: [
         "Eine Region meldet stark steigende Arbeitslosigkeit, die der Bund auf die Personenfreizügigkeit zurückführt.",
         "Der Gemischte Ausschuss berät 60 Tage ohne Ergebnis. Die Schweiz ruft das Schiedsgericht an.",
-        "Das Schiedsgericht entscheidet innert sechs Monaten. Bestätigt es den Zusammenhang, darf die Schweiz Schutzmassnahmen ergreifen.",
+        "Das Schiedsgericht entscheidet innert sechs Monaten. Sind die Schwierigkeiten nachgewiesen und durch das Abkommen verursacht, darf die Schweiz Massnahmen ergreifen.",
         "Entsteht dadurch ein Ungleichgewicht, darf die EU innerhalb des Freizügigkeitsabkommens ausgleichen.",
       ],
-      offen: "Wann ein Problem «schwerwiegend» ist, definiert der Vertrag nicht abschliessend. Die Schweiz will im Ausländergesetz Indikatoren dafür festlegen.",
+      offen: "Wann Schwierigkeiten ernsthaft («serious») sind, definiert der Vertrag nicht abschliessend. Der Bundesrat will im Ausländergesetz Indikatoren dafür festlegen.",
       q: "aepfza", ziff: "Art. 14a",
     },
   },

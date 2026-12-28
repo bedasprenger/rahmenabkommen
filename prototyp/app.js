@@ -20,7 +20,7 @@
   // Suchtext je Artikel. In «Nur Fakten» werden Bewertungen nicht durchsucht.
   const suchtext = (a, sicht) => norm(ohneMarken([
     a.titel, a.norm, a.frage, a.vorlaeufer, a.klartext, a.fall.titel, a.fall.schritte, a.themen.map(t => THEMEN[t]),
-    a.wortlaut.map(w => w.s + " " + w.t), a.verfassung.map(v => v.s + " " + v.t + " " + v.b),
+    a.wortlaut.map(w => [w.s, w.en, w.de, w.amtlich || "", w.abw || ""].join(" ")), a.verfassung.map(v => v.s + " " + v.t + " " + v.b),
     sicht === "alles" ? [...a.konflikt, ...a.vereinbar].map(x => x.wer + " " + x.t) : [],
   ].flat(2).join(" ")));
 
@@ -38,11 +38,21 @@
   const modul = (titel, art, klasse, inhalt, extra = "") =>
     `<section class="modul ${extra}"><header><h4>${titel}</h4><span class="art ${klasse}">${art}</span></header>${inhalt}</section>`;
 
+  // Unterschiede zwischen dem englischen Text und der amtlichen deutschen Fassung
+  const vergleich = a => {
+    const abw = a.wortlaut.filter(w => w.abw);
+    return `<div class="vergleich"><h5>Vergleich mit dem amtlichen Deutsch (Redaktion)</h5>${abw.length
+      ? abw.map(w => `<p><strong>${esc(w.s)}:</strong> ${esc(w.abw)} Amtliches Deutsch: <q>${esc(w.amtlich)}</q></p>`).join("")
+      : "<p>Bei den zitierten Sätzen haben wir keinen inhaltlichen Unterschied gefunden.</p>"}${quelle(a.wq + "De")}</div>`;
+  };
+
   const detail = a => `
     <header class="dkopf"><h3>${esc(a.titel)}</h3><p>${esc(a.frage)}</p><p class="klein">${esc(a.norm)}. ${esc(a.vorlaeufer)}</p></header>
-    ${modul("Wortlaut und Übersetzung", "Fakt: amtlicher Text", "fakt", `<div class="zwei"><div>
-      ${a.wortlaut.map(w => `<div class="gesetz v"><b>${esc(w.s)}</b><blockquote>${esc(w.t)}</blockquote></div>`).join("")}${quelle(a.wq)}</div>
-      <div class="klar"><h5>In Alltagssprache (Redaktion, nicht rechtsverbindlich)</h5>${a.klartext.map(t => `<p>${mitGlossar(t)}</p>`).join("")}</div></div>`)}
+    ${modul("Wortlaut und Übersetzung", "Fakt: englischer Vertragstext", "fakt", `
+      ${a.wortlaut.map(w => `<div class="zwei paar"><div class="gesetz v"><b>${esc(w.s)}, englischer Vertragstext</b><blockquote lang="en">${esc(w.en)}</blockquote></div>
+        <div class="gesetz ueb"><b>Eigene Übersetzung, nicht amtlich</b><p>${esc(w.de)}</p></div></div>`).join("")}${quelle(a.wq)}
+      <div class="klar"><h5>In Alltagssprache (Redaktion, nicht rechtsverbindlich)</h5>${a.klartext.map(t => `<p>${mitGlossar(t)}</p>`).join("")}</div>
+      ${vergleich(a)}`)}
     ${modul("Verfassungsbezug", "Fakt: amtlicher Text", "fakt", `<div class="zwei">
       ${a.verfassung.map(v => `<div class="gesetz c"><b>${esc(v.s)}</b><blockquote>${esc(v.t)}</blockquote><p>Redaktion: ${esc(v.b)}</p></div>`).join("")}</div>${quelle("bv")}`)}
     ${zustand.sicht === "alles"
@@ -60,7 +70,7 @@
     $("treffer").innerHTML = `${treffer.length} von ${ARTIKEL.length} Artikeln${aktiv ? ' <button type="button" id="zurueck">Filter zurücksetzen</button>' : ""}`;
     $("detail").innerHTML = gewaehlt ? detail(gewaehlt) : `<p class="leer">Kein Artikel passt zu dieser Auswahl. Entfernen Sie ein Thema oder kürzen Sie den Suchbegriff.</p>`;
     $("glossarliste").innerHTML = Object.values(GLOSSAR).filter(g => passtThema(g.themen)).sort((a, b) => a.w.localeCompare(b.w, "de"))
-      .map(g => `<div><dt>${esc(g.w)}</dt><dd>${esc(g.d)} <span class="klein">${esc(g.s)}</span></dd></div>`).join("");
+      .map(g => `<div><dt>${esc(g.w)}${g.en ? ` <span class="klein" lang="en">${esc(g.en)}</span>` : ""}</dt><dd>${esc(g.d)} <span class="klein">${esc(g.s)}</span></dd></div>`).join("");
     merken();
   };
 
@@ -105,7 +115,7 @@
     if (b) {
       const g = GLOSSAR[b.dataset.begriff];
       ausloeser = b;
-      $("begriff-t").textContent = g.w; $("begriff-d").textContent = g.d; $("begriff-s").textContent = "Grundlage: " + g.s;
+      $("begriff-t").textContent = g.w + (g.en ? ` (${g.en})` : ""); $("begriff-d").textContent = g.d; $("begriff-s").textContent = "Grundlage: " + g.s;
       $("begriff").hidden = false; $("begriff-t").focus({ preventScroll: true });
     } else if (!$("begriff").hidden && !e.target.closest("#begriff")) { ausloeser = null; $("begriff").hidden = true; }
   });
@@ -139,10 +149,10 @@
     plus("Schiedsgericht", "in der Regel 12 Monate", "Die EU ruft das paritätische Schiedsgericht an.", "Anlage Art. III.8");
     if (w.eugh === "ja") plus("EuGH", "Frist steht still", "Das Schiedsgericht legt die Auslegungsfrage vor. Die Antwort bindet das Schiedsgericht. Vergleichbare Verfahren dauerten 2024 im Schnitt 17,2 Monate.", "Art. 10 Abs. 3 und 4 IP-FZA, Botschaft Ziff. 2.1.6.4");
     if (w.spruch === "ok") { plus("Ergebnis", "", "Das Schiedsgericht stellt keine Verletzung fest. Der Rechtsakt gilt in der Schweiz nicht, Ausgleichsmassnahmen sind unzulässig.", "Art. 10 und 11 IP-FZA", true); return s; }
-    plus("Schiedsgericht", "", "Es stellt fest, dass die Schweiz den Vertrag verletzt. Der Rechtsakt gilt dadurch noch nicht. Die Übernahme braucht weiterhin das Schweizer Verfahren.", "Botschaft Ziff. 2.1.6.4");
+    plus("Schiedsgericht", "", "Es stellt fest, dass die Schweiz den Vertrag verletzt. Der Rechtsakt gilt dadurch noch nicht. Die Übernahme braucht weiterhin das Schweizer Verfahren.", "Art. 6 Abs. 4 und 5, Art. 10 Abs. 5 IP-FZA");
     if (w.folge === "folgt") { plus("Ergebnis", "", "Die Schweiz entscheidet nochmals in ihrem ordentlichen Verfahren und übernimmt den Rechtsakt.", "Art. 10 Abs. 5 IP-FZA", true); return s; }
     plus("EU", "wirksam nach 3 Monaten", "Sie kündigt Ausgleichsmassnahmen an, möglich auch in einem anderen Binnenmarktabkommen. Ob sie verhältnismässig sind, kann das Schiedsgericht prüfen.", "Art. 11 Abs. 1 und 2 IP-FZA");
-    plus("Ergebnis", "", "Der Rechtsakt gilt in der Schweiz nicht. Der Vertrag bleibt in Kraft, die Schweiz trägt die Ausgleichsmassnahmen. Welche das wären, lässt sich nicht vorhersagen.", "Botschaft Ziff. 2.1.6.2.8", true);
+    plus("Ergebnis", "", "Der Rechtsakt gilt in der Schweiz nicht. Der Vertrag bleibt in Kraft, die Schweiz trägt die Ausgleichsmassnahmen. Welche das wären, lässt sich nicht vorhersagen.", "Art. 6 Abs. 5 und Art. 11 IP-FZA", true);
     return s;
   };
 

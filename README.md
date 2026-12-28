@@ -1,6 +1,6 @@
 # Vertrag und Verfassung
 
-Konzept und Prototyp für ein Informationsportal zum Paket Schweiz–EU (Bilaterale III) und seinem Vorläufer, dem Institutionellen Rahmenabkommen. Im Zentrum stehen die Vertragsartikel im Wortlaut neben der Bundesverfassung.
+Konzept und Prototyp für ein Informationsportal zum Paket Schweiz–EU (Bilaterale III) und seinem Vorläufer, dem Institutionellen Rahmenabkommen. Im Zentrum stehen die Vertragsartikel im englischen Wortlaut mit eigener deutscher Übersetzung, neben der Bundesverfassung.
 
 | Pfad | Inhalt |
 | :--- | :--- |

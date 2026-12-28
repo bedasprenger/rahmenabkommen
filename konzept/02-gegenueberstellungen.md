@@ -2,7 +2,7 @@
 
 Stand: 28. Dezember 2026. Die Vertragstexte sind unterzeichnet (2. März 2026), aber nicht in Kraft.
 
-Die Vertragszitate stammen aus der Fassung im Bundesblatt, die Verfassungszitate aus der SR 101. Auslassungen sind mit […] markiert, Ergänzungen stehen in eckigen Klammern. Bewertungen sind sinngemäss wiedergegeben und immer einer Person oder Stelle zugeordnet. Fünf weitere Artikel im selben Raster stehen im Prototyp.
+Grundlage der Vertragszitate ist der englische Text (Rat der EU, 11. Februar 2026). Die deutschen Übersetzungen sind eigene und nicht amtlich. Weicht das amtliche Deutsch ab, steht der Unterschied beim Artikel. Rechtlich sind alle 24 Sprachfassungen gleich verbindlich. Die Verfassungszitate stammen aus der SR 101. Auslassungen sind mit […] markiert, Ergänzungen stehen in eckigen Klammern. Bewertungen sind sinngemäss wiedergegeben und immer einer Person oder Stelle zugeordnet. Fünf weitere Artikel im selben Raster stehen im Prototyp.
 
 ## Beispiel 1: Dynamische Rechtsübernahme (Art. 5 und 6 IP-FZA)
 
@@ -22,27 +22,37 @@ flowchart LR
 
 ### 1. Wortlaut und Übersetzung
 
-**Fakt: amtlicher Text.** Quelle: [Institutionelles Protokoll zum Freizügigkeitsabkommen (IP-FZA), BBl 2026 3145](https://www.fedlex.admin.ch/eli/fga/2026/3145/de)
+**Fakt: englischer Vertragstext.** Quelle: [Institutional Protocol, free movement of persons (IP-FZA), englischer Vertragstext, Rat der EU, Dok. 15927/25 vom 11. Februar 2026](https://data.consilium.europa.eu/doc/document/ST-15927-2025-INIT/en/pdf)
 
 **Art. 5 Abs. 1 IP-FZA**
 
-> Zur Gewährleistung der Rechtssicherheit und der Homogenität des Rechts im Bereich betreffend den Binnenmarkt, an dem die Schweiz durch das Abkommen teilnimmt, sorgen die Schweiz und die Union dafür, dass die in den Bereich des Abkommens fallenden Rechtsakte der Union nach ihrer Verabschiedung so rasch wie möglich in das Abkommen integriert werden.
+> In order to guarantee legal certainty and the homogeneity of the law in the field related to the internal market in which Switzerland participates by virtue of the Agreement, Switzerland and the Union shall ensure that legal acts of the Union adopted in the field covered by the Agreement are integrated into the Agreement as quickly as possible after their adoption.
+
+Eigene Übersetzung, nicht amtlich: Um Rechtssicherheit und einheitliches Recht in dem Bereich des Binnenmarkts zu gewährleisten, an dem die Schweiz aufgrund des Abkommens teilnimmt, stellen die Schweiz und die Union sicher, dass Rechtsakte der Union, die im Bereich des Abkommens erlassen werden, nach ihrem Erlass so rasch wie möglich in das Abkommen integriert werden.
 
 **Art. 5 Abs. 2 IP-FZA**
 
-> Rechtsakte der Union, die gemäss Absatz 4 des vorliegenden Artikels in das Abkommen integriert werden, werden durch ihre Integration Teil der Schweizer Rechtsordnung, gegebenenfalls vorbehaltlich der vom Gemischten Ausschuss beschlossenen Anpassungen.
+> Legal acts of the Union integrated into the Agreement in accordance with paragraph 4 of this Article shall be, by their integration into the Agreement, part of the legal order of Switzerland subject, as the case may be, to the adaptations decided upon by the Joint Committee.
+
+Eigene Übersetzung, nicht amtlich: Rechtsakte der Union, die nach Absatz 4 dieses Artikels in das Abkommen integriert werden, sind durch ihre Integration in das Abkommen Teil der Rechtsordnung der Schweiz, gegebenenfalls mit den Anpassungen, die der Gemischte Ausschuss beschlossen hat.
 
 **Art. 6 Abs. 2 IP-FZA**
 
-> Erfordert der Beschluss gemäss Artikel 5 Absatz 4 die Erfüllung verfassungsrechtlicher Verpflichtungen seitens der Schweiz, um Rechtsverbindlichkeit zu erlangen, so verfügt die Schweiz ab dem Zeitpunkt der Mitteilung gemäss Absatz 1 des vorliegenden Artikels über eine Frist von höchstens zwei Jahren, wobei sich diese Frist im Falle eines Referendums um ein Jahr verlängert.
+> Where the decision referred to in Article 5(4) requires Switzerland to fulfil constitutional obligations in order to become binding, Switzerland shall have a time limit of two years maximum from the date of the information provided for in paragraph 1 of this Article, except where a referendum procedure is launched, in which case that time limit shall be extended by one year.
+
+Eigene Übersetzung, nicht amtlich: Muss die Schweiz verfassungsrechtliche Pflichten erfüllen, damit der Beschluss nach Artikel 5 Absatz 4 verbindlich wird, so hat sie dafür höchstens zwei Jahre Zeit ab der Mitteilung nach Absatz 1 dieses Artikels. Wird ein Referendumsverfahren eingeleitet, so verlängert sich diese Frist um ein Jahr.
 
 **In Alltagssprache** (Redaktion, nicht rechtsverbindlich)
 
-Erlässt die EU neues Recht im Bereich des Abkommens, sollen beide Seiten es so rasch wie möglich übernehmen. Das ist eine Pflicht, kein Automatismus.
+Erlässt die EU neues Recht im Bereich des Abkommens, müssen beide Seiten dafür sorgen, dass es so rasch wie möglich ins Abkommen kommt. Jede Übernahme braucht aber einen eigenen Beschluss (Art. 5 Abs. 4).
 
 Die Übernahme beschliesst der Gemischte Ausschuss, in dem die Schweiz mitentscheidet. Danach gilt der EU-Rechtsakt in der Schweiz direkt, ohne eigenes Schweizer Gesetz.
 
 Braucht es dafür das Parlament, hat die Schweiz höchstens zwei Jahre Zeit, mit Referendum drei. Bis dahin gilt der Beschluss vorläufig, ausser die Schweiz begründet, warum das nicht möglich ist (Art. 6 Abs. 3). Einige Bereiche sind ausgenommen, etwa Teile des Lohnschutzes (Art. 5 Abs. 7).
+
+**Vergleich mit dem amtlichen Deutsch** (Redaktion)
+
+Art. 6 Abs. 2 IP-FZA: Englisch knüpft die Verlängerung an den Start des Verfahrens («where a referendum procedure is launched»). Das amtliche Deutsch lässt offen, ab wann ein solcher Fall vorliegt. Amtliches Deutsch: «im Falle eines Referendums» Quelle: [IP-FZA, amtliche deutsche Fassung, BBl 2026 3145](https://www.fedlex.admin.ch/eli/fga/2026/3145/de)
 
 ### 2. Verfassungsbezug
 
@@ -69,12 +79,12 @@ Braucht es dafür das Parlament, hat die Schweiz höchstens zwei Jahre Zeit, mit
 
 1. Die EU ändert eine Richtlinie zur Personenfreizügigkeit. Der Gemischte Ausschuss beschliesst die Übernahme mit Zustimmung der Schweizer Delegation.
 2. Weil ein Bundesgesetz angepasst werden muss, entscheidet das Parlament. Es stimmt zu, das Referendum kommt zustande, das Volk sagt Nein.
-3. Der Rechtsakt tritt für die Schweiz nicht in Kraft. Auch ein Schiedsspruch könnte ihn nicht von selbst in Kraft setzen.
+3. Der Beschluss tritt erst in Kraft, wenn die Schweiz den Abschluss ihres Verfahrens meldet (Art. 6 Abs. 4 und 5). Nach einem Nein bleibt diese Meldung aus.
 4. Die EU kann ein Schiedsgericht anrufen. Stellt es eine Vertragsverletzung fest und bleibt die Schweiz beim Nein, darf die EU verhältnismässige Ausgleichsmassnahmen ergreifen.
 
 **Offen bleibt:** Wie stark mögliche Massnahmen vor einer Abstimmung ins Gewicht fallen, weiss heute niemand. Hier trennen sich die beiden Thesen.
 
-Grundlage: [Bundesrat, Botschaft zum Paket Schweiz–EU vom 13. März 2026, BBl 2026 3142](https://www.fedlex.admin.ch/eli/fga/2026/3142/de), Ziff. 2.1.6.2.8
+Grundlage: [Institutional Protocol, free movement of persons (IP-FZA), englischer Vertragstext, Rat der EU, Dok. 15927/25 vom 11. Februar 2026](https://data.consilium.europa.eu/doc/document/ST-15927-2025-INIT/en/pdf), Art. 5, 6, 10 und 11
 
 ## Beispiel 2: Streitbeilegung und EuGH (Art. 10 IP-FZA)
 
@@ -94,19 +104,25 @@ flowchart LR
 
 ### 1. Wortlaut und Übersetzung
 
-**Fakt: amtlicher Text.** Quelle: [Institutionelles Protokoll zum Freizügigkeitsabkommen (IP-FZA), BBl 2026 3145](https://www.fedlex.admin.ch/eli/fga/2026/3145/de)
+**Fakt: englischer Vertragstext.** Quelle: [Institutional Protocol, free movement of persons (IP-FZA), englischer Vertragstext, Rat der EU, Dok. 15927/25 vom 11. Februar 2026](https://data.consilium.europa.eu/doc/document/ST-15927-2025-INIT/en/pdf)
 
 **Art. 10 Abs. 2 IP-FZA**
 
-> Gelingt es dem Gemischten Ausschuss innerhalb einer Frist von drei Monaten ab dem Tag, an dem er mit der Angelegenheit befasst wurde, nicht, eine Lösung für die Schwierigkeiten gemäss Absatz 1 des vorliegenden Artikels zu finden, so kann jede Vertragspartei verlangen, dass ein Schiedsgericht die Streitigkeit nach den in der Anlage festgelegten Regeln entscheidet.
+> If the Joint Committee is not able to find a solution to the difficulty referred to in paragraph 1 of this Article within three months of the date on which the difficulty was submitted to it, either of the Contracting Parties may request that an arbitral tribunal settle the dispute in accordance with the rules laid down in the Appendix.
+
+Eigene Übersetzung, nicht amtlich: Findet der Gemischte Ausschuss innert drei Monaten, nachdem ihm die Schwierigkeit nach Absatz 1 dieses Artikels unterbreitet wurde, keine Lösung, so kann jede Vertragspartei verlangen, dass ein Schiedsgericht den Streit nach den Regeln in der Anlage beilegt.
 
 **Art. 10 Abs. 3 IP-FZA**
 
-> Wirft die Streitigkeit eine Frage betreffend die Auslegung oder Anwendung einer Bestimmung gemäss Artikel 7 Absatz 2 auf und ist die Auslegung dieser Bestimmung für die Streitbeilegung relevant und für seine Entscheidungsfindung notwendig, so legt das Schiedsgericht diese Frage dem Gerichtshof der Europäischen Union vor. […]
+> Where the dispute raises a question concerning the interpretation or application of a provision referred to in Article 7(2), and if the interpretation of that provision is relevant to the settlement of the dispute and necessary to enable it to decide, the arbitral tribunal shall refer that question to the Court of Justice of the European Union. […]
+
+Eigene Übersetzung, nicht amtlich: Wirft der Streit eine Frage zur Auslegung oder Anwendung einer Bestimmung nach Artikel 7 Absatz 2 auf und ist deren Auslegung für die Beilegung des Streits relevant und für den Entscheid des Schiedsgerichts notwendig, so muss das Schiedsgericht diese Frage dem Gerichtshof der Europäischen Union vorlegen. […]
 
 **Art. 10 Abs. 4 Bst. a IP-FZA**
 
-> [Legt das Schiedsgericht dem Gerichtshof der Europäischen Union eine Frage gemäss Absatz 3 vor:] so ist die Entscheidung des Gerichtshofs der Europäischen Union für das Schiedsgericht bindend;
+> Where the arbitral tribunal refers a question to the Court of Justice of the European Union pursuant to paragraph 3: (a) the ruling of the Court of Justice of the European Union shall be binding on the arbitral tribunal; […]
+
+Eigene Übersetzung, nicht amtlich: Legt das Schiedsgericht dem Gerichtshof der Europäischen Union eine Frage nach Absatz 3 vor, so gilt: a) Das Urteil des Gerichtshofs ist für das Schiedsgericht bindend. […]
 
 **In Alltagssprache** (Redaktion, nicht rechtsverbindlich)
 
@@ -115,6 +131,10 @@ Zuerst verhandeln beide Seiten im Gemischten Ausschuss. Finden sie in drei Monat
 Geht es um EU-Recht oder unionsrechtliche Begriffe und ist die Frage für den Entscheid nötig, muss das Schiedsgericht den EuGH fragen. Dessen Auslegung ist für das Schiedsgericht verbindlich.
 
 Das Urteil im Streit fällt das Schiedsgericht. Bei Ausnahmen von der Rechtsübernahme entscheidet es ohne den EuGH, solange keine unionsrechtlichen Begriffe berührt sind.
+
+**Vergleich mit dem amtlichen Deutsch** (Redaktion)
+
+Bei den zitierten Sätzen haben wir keinen inhaltlichen Unterschied gefunden. Quelle: [IP-FZA, amtliche deutsche Fassung, BBl 2026 3145](https://www.fedlex.admin.ch/eli/fga/2026/3145/de)
 
 ### 2. Verfassungsbezug
 
@@ -146,4 +166,4 @@ Das Urteil im Streit fällt das Schiedsgericht. Bei Ausnahmen von der Rechtsübe
 
 **Offen bleibt:** Wo die Grenze zwischen einer Ausnahme und einem unionsrechtlichen Begriff verläuft, entscheidet das Schiedsgericht im Einzelfall. Praxis dazu gibt es noch keine.
 
-Grundlage: [Institutionelles Protokoll zum Freizügigkeitsabkommen (IP-FZA), BBl 2026 3145](https://www.fedlex.admin.ch/eli/fga/2026/3145/de), Art. 10 sowie Anlage Art. II.2, III.8 und IV.2
+Grundlage: [Institutional Protocol, free movement of persons (IP-FZA), englischer Vertragstext, Rat der EU, Dok. 15927/25 vom 11. Februar 2026](https://data.consilium.europa.eu/doc/document/ST-15927-2025-INIT/en/pdf), Art. 10 sowie Anlage Art. II.2, III.8 und IV.2

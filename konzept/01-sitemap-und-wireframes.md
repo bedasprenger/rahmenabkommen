@@ -6,9 +6,10 @@ Arbeitstitel: **Vertrag und Verfassung**. Stand: 28. Dezember 2026.
 
 1. **Zwei Texte, klar getrennt.** Das Institutionelle Abkommen (InstA, Entwurf 2018) wurde 2021 nicht unterzeichnet. Massgebend ist heute das Paket Schweiz–EU (Bilaterale III), unterzeichnet am 2. März 2026. Das Portal erklärt das Paket. Das InstA erscheint nur als «Vorläufer» beim jeweiligen Artikel.
 2. **Vertragsartikel zuerst.** Jeder Weg von der Startseite führt in höchstens zwei Klicks zu einem Wortlaut.
-3. **Drei Textsorten, immer beschriftet.** Amtlicher Text (Serifenschrift, volles Etikett), Redaktion (graue Fläche), Bewertung Dritter (gestrichelter Rahmen, Name und Quelle).
-4. **Beide Thesen sehen gleich aus.** Rot steht für die Verfassung, Blau für den Vertrag, nie für Ja oder Nein.
-5. **Wirtschaft kommt nach dem Recht.** Prognosen sind Modelle mit Annahmen. Dieser redaktionelle Entscheid steht offen auf der Methodenseite.
+3. **Der englische Vertragstext ist die Grundlage.** Daneben steht eine eigene deutsche Übersetzung, als «nicht amtlich» beschriftet. Die Fassung im Bundesblatt dient nur dem Vergleich, Unterschiede stehen beim Artikel. Die Methodenseite sagt offen, dass alle 24 Sprachfassungen rechtlich gleich verbindlich sind. Die Botschaft des Bundesrats gilt als Position einer Seite, ausser bei Angaben zum Verfahren.
+4. **Drei Textsorten, immer beschriftet.** Wortlaut (Serifenschrift, volles Etikett), Redaktion samt Übersetzung (serifenlos, beschriftet), Bewertung Dritter (gestrichelter Rahmen, Name und Quelle).
+5. **Beide Thesen sehen gleich aus.** Rot steht für die Verfassung, Blau für den Vertrag, nie für Ja oder Nein.
+6. **Wirtschaft kommt nach dem Recht.** Prognosen sind Modelle mit Annahmen. Dieser redaktionelle Entscheid steht offen auf der Methodenseite.
 
 ## Sitemap
 
@@ -48,7 +49,7 @@ Der Prototyp zeigt alles auf einer Seite. Ausgenommen sind die Referendumsfrage,
 │ was in der Verfassung        │                           │
 ├──────────────────────────────┬───────────────────────────┤
 │ ROT                          │ BLAU                      │ B3
-│ BV Art. 148 im Wortlaut      │ IP-FZA Art. 5 im Wortlaut │
+│ BV Art. 148 im Wortlaut      │ IP-FZA Art. 5, englisch   │
 ├──────────────────────────────┴───────────────────────────┤
 │ Wo das Geschäft steht · Stand · Quellen                  │ B4
 ├──────────────────────────────────────────────────────────┤
@@ -74,8 +75,10 @@ Der Prototyp zeigt alles auf einer Seite. Ausgenommen sind die Referendumsfrage,
 ├───────────────┬──────────────────────────────────────────┤
 │ Artikelliste  │ Titel · Leitfrage · Vorläufer 2018       │ B3 B4
 │ ▣ Rechts-     ├───────────────────┬──────────────────────┤
-│   übernahme   │ Wortlaut  [FAKT]  │ In Alltagssprache    │ B5
-│ □ Streit-     ├───────────────────┴──────────────────────┤
+│   übernahme   │ Englisch  [FAKT]  │ Eigene Übersetzung   │ B5
+│               ├───────────────────┴──────────────────────┤
+│               │ In Alltagssprache · Vergleich amtl. Dt.  │
+│ □ Streit-     ├──────────────────────────────────────────┤
 │   beilegung   │ Verfassungsbezug  [FAKT]                 │ B6
 │ □ Beihilfen   ├───────────────────┬──────────────────────┤
 │ □ …           │ Konfliktthese     │ Vereinbarkeitsthese  │ B7
@@ -90,6 +93,7 @@ Der Prototyp zeigt alles auf einer Seite. Ausgenommen sind die Referendumsfrage,
 | B1 | Mehrere Themen gelten als «oder», Suche und Thema zusammen als «und». Der Filter wirkt auch auf das Glossar. |
 | B1 | «Nur Fakten» blendet B7 aus und nimmt Bewertungen auch aus der Suche. |
 | B2 | Die Trefferzahl wird Screenreadern gemeldet. Ohne Treffer steht hier, was man tun kann. |
+| B5 | Englisch und Übersetzung stehen Satz für Satz nebeneinander. Gibt es keinen Unterschied zum amtlichen Deutsch, steht auch das da. |
 | B5 | Lange Artikel nur im Auszug, immer mit Link zum vollen Text. |
 | B7 | Mindestens eine benannte Stimme je Seite, möglichst gleich viele. Gibt es weniger, wird nichts erfunden. |
 | B8 | Jeder Fall endet mit «Offen bleibt». |
@@ -213,7 +217,8 @@ Bei Gutachten steht immer der Auftraggeber. B3 und B4 fehlen im Prototyp, weil T
 
 ## Vor einer Veröffentlichung
 
-- Juristisches Gegenlesen aller Klartexte und Fallbeispiele.
+- Juristisches Gegenlesen aller Übersetzungen, Klartexte und Fallbeispiele, auch der festgestellten Sprachunterschiede.
+- Den englischen Text (Rat der EU, 11. Februar 2026) mit der unterzeichneten Fassung abgleichen.
 - Bewertungen mit den Gutachten abgleichen. Seitenangaben und Aussagen zu Gutachten, Parteien und Medien stammen aus einer automatischen Auswertung der verlinkten Dokumente. Bei Glaser, Epiney und den zehn Rechtsprofessuren liegen nur Medienberichte und Besprechungen zugrunde.
 - Verweise auf EU-Recht (EUV, AEUV, Costa/ENEL) am Originaltext prüfen. EUR-Lex war bei der Ausarbeitung nicht lesbar.
 - Das Verfahren nach jeder Session nachführen, das nächste Mal nach der Frühjahrssession 2027.

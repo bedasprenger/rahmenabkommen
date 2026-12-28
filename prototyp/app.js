@@ -122,6 +122,83 @@
   $("begriff-zu").addEventListener("click", schliessen);
   addEventListener("keydown", e => { if (e.key === "Escape" && !$("begriff").hidden) schliessen(); });
 
+  /* ---------- Optionale KI-Erklärung über den eigenen Proxy ---------- */
+  const kiAnbinden = (id, daten, hinweis) => {
+    const box = $(id), knopf = box.querySelector("button"), feld = box.querySelector(".kiantwort");
+    let anfrage = null;
+    box.hidden = !KI_ENDPUNKT;
+    knopf.addEventListener("click", async () => {
+      const eigene = anfrage = new AbortController();
+      knopf.disabled = true; feld.textContent = "Erklärung wird erstellt …";
+      try {
+        const r = await fetch(KI_ENDPUNKT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten()), signal: eigene.signal });
+        if (!r.ok) throw new Error(r.status);
+        const { text } = await r.json();
+        if (anfrage === eigene) feld.textContent = `Von einer KI erstellt, nicht redaktionell geprüft. Massgebend ist ${hinweis}.\n\n` + text;
+      } catch {
+        if (anfrage === eigene) feld.textContent = `Die Erklärung ist gerade nicht verfügbar. Vollständig ist ${hinweis}.`;
+      } finally { if (anfrage === eigene) knopf.disabled = false; }
+    });
+    return { leeren: () => { anfrage?.abort(); anfrage = null; feld.textContent = ""; knopf.disabled = false; } };
+  };
+
+  /* ---------- Wirkung auf Bund, Kantone und Gemeinden ---------- */
+  const quadrat = (stufe, name = "") => `<i class="qd s${stufe ?? "x"}"${name ? ` title="${esc(name)}: ${stufe === null ? "nicht geprüft" : `Stufe ${stufe}, ${STUFEN[stufe].n}`}"` : ""}>${stufe ?? "?"}</i>`;
+  const zellwerte = (w, s) => [...w.r[s.id].flatMap(([stufe, ids]) => ids.map(id => [stufe, w.v[id]])).sort((a, b) => b[0] - a[0]), ...w.offen.map(id => [null, w.v[id]])];
+  const zellenwahl = { stelle: "volk", werk: "paket" };
+
+  const zeichneZelle = () => {
+    const s = STELLEN.find(x => x.id === zellenwahl.stelle), w = WERKE.find(x => x.id === zellenwahl.werk);
+    document.querySelectorAll("#matrix button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s.id && b.dataset.w === w.id));
+    $("zelle").innerHTML = `<h3>${esc(s.n)}, ${esc(w.n)}</h3><p>${esc(s.f)}</p><ul>${w.r[s.id].map(([stufe, ids, t, norm]) => `<li>${quadrat(stufe)}<div><strong>${STUFEN[stufe].n}: ${esc(ids.map(id => w.v[id]).join(", "))}</strong><p>${esc(t)}</p><span class="klein">${esc(norm)}</span></div></li>`).join("")}</ul>
+      ${w.offenGrund ? `<p class="klein">${esc(w.offenGrund)}</p>` : ""}${w.ganz ? `<p class="klein">${esc(w.ganz)}</p>` : ""}
+      <details><summary>Quellen</summary>${quelle(w.q)}</details>`;
+  };
+
+  $("stufen").innerHTML = STUFEN.map((s, i) => `<div>${quadrat(i)}<p><strong>${s.n}</strong><br>${s.t}</p></div>`).join("");
+  $("matrix").innerHTML = `<div class="mk"></div>${WERKE.map(w => `<div class="mk"><strong>${w.n}</strong><span class="klein">${w.z}</span></div>`).join("")}`
+    + STELLEN.map((s, i) => {
+      const neu = s.ebene !== STELLEN[i - 1]?.ebene;
+      return `<div class="ms${neu ? " neu" : ""}">${neu ? `<span class="ebene">${s.ebene}</span>` : ""}<strong>${s.n}</strong><span class="klein">${s.f}</span></div>` + WERKE.map(w => {
+        const werte = zellwerte(w, s), zahl = n => werte.filter(x => x[0] === n).length;
+        const text = [3, 2, 1, 0].filter(zahl).map(n => `${zahl(n)} mal ${STUFEN[n].n}`).join(", ") + (zahl(null) ? `, ${zahl(null)} nicht geprüft` : "");
+        return `<button type="button" class="mz${neu ? " neu" : ""}" data-s="${s.id}" data-w="${w.id}" aria-label="${s.n}, ${w.n}: ${text}"><span class="mw">${w.n}</span><span class="qds">${werte.map(x => quadrat(...x)).join("")}</span></button>`;
+      }).join("");
+    }).join("")
+    + `<div class="ms neu"><strong>Kündigung</strong><span class="klein">Was hängt aneinander?</span></div>${WERKE.map(w => `<div class="mt neu"><span class="mw">${w.n}</span>${esc(w.ende)} <span class="klein">${esc(w.endeNorm)}</span></div>`).join("")}`;
+  $("matrix").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    zellenwahl.stelle = b.dataset.s; zellenwahl.werk = b.dataset.w; zeichneZelle();
+    $("zelle").scrollIntoView({ block: "nearest" });
+  });
+
+  /* ---------- Ein Fall, vier Vertragswerke ---------- */
+  let fall = FAELLE[0];
+  const bahnen = Object.keys(EBENEN);
+  // Bahnbild: eine Zeile je Ebene, ein nummerierter Punkt je Schritt, am Schluss das Ergebnis.
+  const bahnbild = (schritte, stufe) => {
+    const y = e => 20 + bahnen.indexOf(e) * 34, x = i => 92 + i * 44, letzter = schritte.length, ye = y(schritte.at(-1)[0]);
+    const punkte = [...schritte.map((s, i) => [x(i), y(s[0])]), [x(letzter), ye]];
+    return `<svg viewBox="0 0 300 144" aria-hidden="true">${bahnen.map(e => `<line class="bahnlinie" x1="76" x2="296" y1="${y(e)}" y2="${y(e)}"/><text x="0" y="${y(e) + 4}">${{ eu: "EU, Organe" }[e] || EBENEN[e]}</text>`).join("")}
+      <polyline points="${punkte.map(p => p.join()).join(" ")}"/>${schritte.map((s, i) => `<circle cx="${x(i)}" cy="${y(s[0])}" r="12"/><text class="nr" x="${x(i)}" y="${y(s[0]) + 4.5}">${i + 1}</text>`).join("")}
+      <rect class="s${stufe}" x="${x(letzter) - 11}" y="${ye - 11}" width="22" height="22"/><text class="nr t${stufe}" x="${x(letzter)}" y="${ye + 4.5}">${stufe}</text></svg>`;
+  };
+  const zeichneFall = () => {
+    document.querySelectorAll("#fallwahl button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === fall.id));
+    $("fallbild").innerHTML = WERKE.map(w => {
+      const f = fall.w[w.id];
+      return `<article><h3>${w.n}</h3><p class="klein">${w.z}</p>${bahnbild(f.s, f.stufe)}<ol>${f.s.map(([e, t, norm]) => `<li><strong>${EBENEN[e]}:</strong> ${esc(t)} <span class="klein">${esc(norm)}</span></li>`).join("")}</ol>
+        <p class="ergebnis">${quadrat(f.stufe)}<span><strong>${STUFEN[f.stufe].n}.</strong> ${esc(f.e)}</span></p></article>`;
+    }).join("");
+    kiFall.leeren();
+  };
+  const kiFall = kiAnbinden("fallki", () => ({ fall: fall.id }), "die Darstellung oben");
+  $("fallwahl").innerHTML = FAELLE.map(f => `<button type="button" data-f="${f.id}">${esc(f.n)}</button>`).join("");
+  $("fallwahl").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    fall = FAELLE.find(f => f.id === b.dataset.f); zeichneFall();
+  });
+
   /* ---------- Szenario ---------- */
   const WEICHEN = [
     { id: "bereich", f: "Worum geht es im neuen EU-Rechtsakt?", o: { normal: "Bereich des Abkommens", ausnahme: "Vereinbarte Ausnahme" } },
@@ -162,29 +239,26 @@
     || id === "folge" && w.spruch === "ok";
 
   $("szform").innerHTML = WEICHEN.map(x => `<label for="sz-${x.id}">${x.f}<select id="sz-${x.id}" data-w="${x.id}">${Object.entries(x.o).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select></label>`).join("");
-  let anfrage = null;
+
+  // Monate je Schritt für die Zeitleiste. Fehlt ein Eintrag, nennt der Vertrag keine Dauer.
+  const MONATE = { "höchstens 2 Jahre": 24, "1 Jahr zusätzlich": 12, "3 Monate": 3, "in der Regel 12 Monate": 12, "Frist steht still": 17.2, "wirksam nach 3 Monaten": 3 };
+  const zeichneZeit = schritte => {
+    const z = schritte.filter(s => MONATE[s.dauer]).map(s => ({ wer: s.wer, m: MONATE[s.dauer] }));
+    const total = z.reduce((n, s) => n + s.m, 0); let ab = 0;
+    $("szzeit").innerHTML = total ? `<h3>Zeitbedarf: bis zu ${(total / 12).toFixed(1).replace(".", ",")} Jahre</h3>${z.map(s => {
+      const zeile = `<div><span>${s.wer}</span><span class="bahn"><i style="margin-left:${ab / total * 100}%;width:${s.m / total * 100}%"></i></span><span>${String(s.m).replace(".", ",")} Mt.</span></div>`; ab += s.m; return zeile;
+    }).join("")}<p class="klein">Höchst- und Richtwerte in Monaten. Beim EuGH der Durchschnitt vergleichbarer Verfahren 2024. Schritte ohne Frist fehlen.</p>` : "";
+  };
+
   const zeichneSzenario = () => {
     WEICHEN.forEach(x => { const s = $("sz-" + x.id); s.value = wahl[x.id]; s.disabled = gesperrt(x.id, wahl); });
     $("szschritte").innerHTML = ablauf(wahl).map(s => `<li${s.ende ? ' class="ende"' : ""}><span class="wer">${s.wer}${s.dauer ? `<span class="dauer">${s.dauer}</span>` : ""}</span><span>${s.t}<small>${s.norm}</small></span></li>`).join("");
-    anfrage?.abort(); anfrage = null; $("kiantwort").textContent = ""; $("kiknopf").disabled = false;
+    zeichneZeit(ablauf(wahl));
+    kiSzenario.leeren();
   };
+  const kiSzenario = kiAnbinden("ki", () => wahl, "der Ablauf oben");
   $("szform").addEventListener("change", e => { wahl[e.target.dataset.w] = e.target.value; zeichneSzenario(); });
   $("szform").addEventListener("submit", e => e.preventDefault());
-
-  /* ---------- Optionale KI-Erklärung über den eigenen Proxy ---------- */
-  $("ki").hidden = !KI_ENDPUNKT;
-  $("kiknopf").addEventListener("click", async () => {
-    const eigene = anfrage = new AbortController();
-    $("kiknopf").disabled = true; $("kiantwort").textContent = "Erklärung wird erstellt …";
-    try {
-      const r = await fetch(KI_ENDPUNKT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(wahl), signal: eigene.signal });
-      if (!r.ok) throw new Error(r.status);
-      const { text } = await r.json();
-      if (anfrage === eigene) $("kiantwort").textContent = "Von einer KI erstellt, nicht redaktionell geprüft. Massgebend ist der Ablauf oben.\n\n" + text;
-    } catch {
-      if (anfrage === eigene) $("kiantwort").textContent = "Die Erklärung ist gerade nicht verfügbar. Der Ablauf oben ist vollständig.";
-    } finally { if (anfrage === eigene) $("kiknopf").disabled = false; }
-  });
 
   /* ---------- Übrige Abschnitte ---------- */
   $("stand").textContent = STAND;
@@ -195,6 +269,8 @@
   $("quellenliste").innerHTML = Object.values(Q).map(q => `<li><a href="${esc(q.u)}">${esc(q.t)}</a></li>`).join("");
 
   zeichneBibliothek();
+  zeichneZelle();
+  zeichneFall();
   zeichneSzenario();
   ausAdresse();
 }

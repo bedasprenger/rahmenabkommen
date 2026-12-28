@@ -11,6 +11,10 @@
   --blau: light-dark(#17388f, #1b3f9e);
   --rot-t: light-dark(#b00f29, #ff8f9c);
   --blau-t: light-dark(#17388f, #a5bbff);
+  /* Stufen der Wirkung: ein Farbton, hell nach dunkel (dunkles Schema umgekehrt), geprüft auf Unterscheidbarkeit */
+  --s1: light-dark(#8fa9e6, #3f5fb5); --s1t: light-dark(#17171a, #ffffff);
+  --s2: light-dark(#4a6fd0, #7d9cf0); --s2t: light-dark(#ffffff, #151517);
+  --s3: light-dark(#17388f, #cfdbff); --s3t: light-dark(#ffffff, #151517);
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif: Charter, "Iowan Old Style", "Source Serif 4", Georgia, serif;
   --rand: max(4vw, 16px);
@@ -147,11 +151,67 @@ input[type=search] { width: 100%; height: 44px; font: 16px var(--sans); padding:
 .schritte small { display: block; font-size: 14px; opacity: .85 }
 .schritte .ende { background: #fff; color: #17171a; padding: 16px }
 .ki { margin-top: 20px }
-.ki .klein { color: #dfe5fa; margin-top: 6px }
-.ki .knopf { border-color: #fff }
-#kiantwort:not(:empty) { margin-top: 14px; padding: 16px; border: 1px dashed #fff; white-space: pre-line }
+.ki .klein { margin-top: 6px }
+.dunkel .klein { color: #dfe5fa }
+.dunkel .knopf { border-color: #fff }
+.szzeit { margin-bottom: 26px }
+.szzeit h3 { margin-bottom: 8px }
+.szzeit > div { display: grid; grid-template-columns: 150px 1fr 70px; gap: 10px; align-items: center; font-size: 14px; padding: 3px 0 }
+.szzeit > div > span:last-child { text-align: right; font-variant-numeric: tabular-nums }
+.szzeit .bahn { height: 14px; background: #ffffff26 }
+.szzeit i { display: block; height: 100%; min-width: 3px; background: #fff; border-radius: 0 3px 3px 0 }
+.kiantwort:not(:empty) { margin-top: 14px; padding: 16px; border: 1px dashed currentColor; white-space: pre-line; max-width: 80ch }
 @media (max-width: 800px) { .szenario { grid-template-columns: minmax(0, 1fr); gap: 16px } }
 @media (max-width: 520px) { .schritte li { grid-template-columns: 1fr } }
+
+.qd { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; font: 700 13px/1 var(--sans); border: 1px solid var(--leise); background: var(--bg); color: var(--ink) }
+.qd.s1 { background: var(--s1); color: var(--s1t); border-color: var(--s1) }
+.qd.s2 { background: var(--s2); color: var(--s2t); border-color: var(--s2) }
+.qd.s3 { background: var(--s3); color: var(--s3t); border-color: var(--s3) }
+.qd.sx { border-style: dashed; color: var(--leise) }
+.stufen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px 28px; margin: 26px 0 }
+.stufen > div { display: flex; gap: 10px; font-size: 14px; line-height: 1.45 }
+.matrix { display: grid; grid-template-columns: minmax(200px, 1.25fr) repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--ink) }
+.matrix .klein { display: block; line-height: 1.4 }
+.mk { padding: 0 12px 10px }
+.ms, .mz, .mt { border-top: 1px solid var(--linie); padding: 12px }
+.ms { padding-left: 0 }
+.matrix .neu { border-top: 2px solid var(--ink) }
+.ebene { display: block; font-size: 14px; color: var(--blau-t); font-weight: 700 }
+.mt { font-size: 14px; line-height: 1.45 }
+.mz { font: inherit; color: inherit; text-align: left; background: none; border-width: 1px 0 0; border-style: solid; border-radius: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: center }
+.mz:hover { background: var(--grau) }
+.mz[aria-pressed=true] { background: var(--grau); box-shadow: inset 0 0 0 2px var(--ink) }
+.qds { display: flex; flex-wrap: wrap; gap: 3px }
+.mw { display: none; font-weight: 700; font-size: 14px }
+.zelle { margin: 24px 0; padding: 20px; background: var(--grau) }
+.zelle ul { list-style: none; padding: 0; margin: 14px 0 }
+.zelle li { display: flex; gap: 12px; margin-top: 12px; max-width: 90ch }
+.zelle summary { cursor: pointer; padding: 10px 0 }
+.fallbild { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 28px; margin-top: 26px }
+.fallbild article { display: flex; flex-direction: column }
+.fallbild svg { width: 100%; max-width: 420px; margin: 12px 0; font: 13px var(--sans) }
+.fallbild text { fill: var(--ink) }
+.fallbild .bahnlinie { stroke: var(--linie) }
+.fallbild polyline { fill: none; stroke: var(--ink); stroke-width: 2 }
+.fallbild circle { fill: var(--ink) }
+.fallbild rect { fill: var(--bg); stroke: var(--ink) }
+.fallbild .nr { fill: var(--bg); text-anchor: middle; font-weight: 700 }
+.fallbild rect.s1 { fill: var(--s1) } .fallbild rect.s2 { fill: var(--s2) } .fallbild rect.s3 { fill: var(--s3) }
+.fallbild .t0 { fill: var(--ink) } .fallbild .t1 { fill: var(--s1t) } .fallbild .t2 { fill: var(--s2t) } .fallbild .t3 { fill: var(--s3t) }
+.fallbild ol { padding-left: 1.3em; font-size: 15px }
+.fallbild li + li { margin-top: 8px }
+.ergebnis { display: flex; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--ink); font-size: 15px }
+#fallwahl { margin-top: 22px }
+#fallwahl button { background: var(--bg); text-align: left; padding: 8px 14px }
+#fallwahl button[aria-pressed=true] { background: var(--ink) }
+@media (max-width: 860px) {
+  .matrix { grid-template-columns: 1fr 1fr }
+  .mk { display: none }
+  .ms { grid-column: 1 / -1; padding-bottom: 4px }
+  .mz, .mt, .matrix .mz.neu, .matrix .mt.neu { border: 0; padding: 8px }
+  .mw { display: block; margin-bottom: 4px }
+}
 
 table { border-collapse: collapse; width: 100%; margin-top: 28px }
 th, td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--linie) }

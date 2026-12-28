@@ -10,6 +10,7 @@ Arbeitstitel: **Vertrag und Verfassung**. Stand: 28. Dezember 2026.
 4. **Drei Textsorten, immer beschriftet.** Wortlaut (Serifenschrift, volles Etikett), Redaktion samt Übersetzung (serifenlos, beschriftet), Bewertung Dritter (gestrichelter Rahmen, Name und Quelle).
 5. **Beide Thesen sehen gleich aus.** Rot steht für die Verfassung, Blau für den Vertrag, nie für Ja oder Nein.
 6. **Wirtschaft kommt nach dem Recht.** Prognosen sind Modelle mit Annahmen. Dieser redaktionelle Entscheid steht offen auf der Methodenseite.
+7. **Die Wirkung ist eine Einstufung, kein Messwert.** Vier offene Stufen, eine Leitfrage pro Stelle, jede Einstufung mit Bestimmung. Gezählt werden Abkommen, nicht ihre Bedeutung. Eine Gesamtnote pro Vertragswerk gibt es deshalb nicht.
 
 ## Sitemap
 
@@ -23,6 +24,8 @@ Start  /
 │   ├── Ausgleichsmassnahmen        /ausgleichsmassnahmen  Art. 11 IP-FZA      ↔ BV 34, 5
 │   ├── Lohnschutz                  /lohnschutz            Art. 5g–5j FZA neu  ↔ BV 110
 │   └── Zuwanderung, Schutzklausel  /zuwanderung           Art. 14a FZA neu    ↔ BV 121a
+├── Wirkung auf Bund, Kantone, Gemeinden  /wirkung
+├── Ein Fall, vier Vertragswerke  /faelle
 ├── Szenario  /szenario
 ├── Staatsverständnis  /staatsverstaendnis         Priorität 2
 ├── Volk oder Volk und Stände?  /referendumsfrage  Priorität 2
@@ -35,7 +38,7 @@ Start  /
 
 Der Prototyp zeigt alles auf einer Seite. Ausgenommen sind die Referendumsfrage, das Änderungsprotokoll und das Impressum, die nur hier konzipiert sind. Die Adressen der Artikel funktionieren als Anker, zum Beispiel `#beihilfen`.
 
-**Auf jeder Seite:** Navigation mit sechs Einträgen, anklickbare Glossarbegriffe, Stand-Datum, Link zur Quelle beim Zitat, Fusszeile mit «Keine Rechtsberatung, kein amtliches Angebot».
+**Auf jeder Seite:** Navigation mit sieben Einträgen, anklickbare Glossarbegriffe, Stand-Datum, Link zur Quelle beim Zitat, Fusszeile mit «Keine Rechtsberatung, kein amtliches Angebot».
 
 ## Wireframes
 
@@ -98,6 +101,45 @@ Der Prototyp zeigt alles auf einer Seite. Ausgenommen sind die Referendumsfrage,
 | B7 | Mindestens eine benannte Stimme je Seite, möglichst gleich viele. Gibt es weniger, wird nichts erfunden. |
 | B8 | Jeder Fall endet mit «Offen bleibt». |
 | Mobil | Die Artikelliste wird zur wischbaren Leiste, alle Spalten stehen untereinander. |
+
+### Wirkung auf Bund, Kantone und Gemeinden
+
+```text
+┌──────────────────────────────────────────────────────────┐
+│ Legende: 0 keine Vorgabe, 1 Rücksicht, 2 Bindung mit     │
+│ Folge, 3 Automatik oder EU-Entscheid, ? nicht geprüft    │
+├──────────────┬──────────┬──────────┬──────────┬──────────┤
+│              │ Bil. I   │ Bil. II  │ Entwurf  │ Paket    │
+│ BUND         │          │          │          │          │
+│ Stimmvolk    │ [2][0].. │ [3][0].. │ [2][2].. │ [2][2].. │
+│ Parlament    │          │          │          │          │
+│ Bundesrat    │          │          │          │          │
+│ Bundesgericht│          │          │          │          │
+│ KANTON       │          │          │          │          │
+│ GEMEINDE     │          │          │          │          │
+│ Kündigung    │ Was hängt aneinander?                     │
+├──────────────┴──────────┴──────────┴──────────┴──────────┤
+│ Gewähltes Feld: Stufe, Abkommen, Begründung, Bestimmung  │
+└──────────────────────────────────────────────────────────┘
+```
+
+Ein Quadrat ist ein Abkommen. Auf dem Handy stehen die vier Vertragswerke pro Stelle in zwei Spalten.
+
+### Ein Fall, vier Vertragswerke
+
+```text
+[Volk sagt Nein] [Gericht weicht ab] [Flughafen] [Uni] [Lebensmittel] [Auftrag]
+
+Bilaterale I        Bilaterale II       Entwurf 2018        Paket 2026
+EU       ①   ③─[0]  EU       ①   ③─[3]  ...                 ...
+Bund       ②        Bund       ②
+Kanton              Kanton
+Gemeinde            Gemeinde
+Schritte mit Norm   Schritte mit Norm
+Ergebnis            Ergebnis
+
+[Unterschiede mit Gemini erklären]   nur mit Server, als KI-Text beschriftet
+```
 
 ### Szenario
 
@@ -217,6 +259,7 @@ Bei Gutachten steht immer der Auftraggeber. B3 und B4 fehlen im Prototyp, weil T
 
 ## Vor einer Veröffentlichung
 
+- Einstufungen der Wirkung juristisch gegenlesen, zuerst Kantone und Gemeinden. Anhänge der Abkommen von 1999 und 2004 und die fünf nicht geprüften Abkommen nachführen. Den Entwurf 2018 am Originaltext prüfen, bisher liegt nur eine inoffizielle Übersetzung zugrunde.
 - Juristisches Gegenlesen aller Übersetzungen, Klartexte und Fallbeispiele, auch der festgestellten Sprachunterschiede.
 - Den englischen Text (Rat der EU, 11. Februar 2026) mit der unterzeichneten Fassung abgleichen.
 - Bewertungen mit den Gutachten abgleichen. Seitenangaben und Aussagen zu Gutachten, Parteien und Medien stammen aus einer automatischen Auswertung der verlinkten Dokumente. Bei Glaser, Epiney und den zehn Rechtsprofessuren liegen nur Medienberichte und Besprechungen zugrunde.

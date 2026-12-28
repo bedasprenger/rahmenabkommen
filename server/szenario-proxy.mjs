@@ -2,11 +2,12 @@
 //
 //   GEMINI_API_KEY=... node server/szenario-proxy.mjs     → http://localhost:8787
 //
-// Der Schlüssel bleibt auf dem Server. Der Browser schickt nur die sechs gewählten
-// Weichen, keinen freien Text. So lässt sich der Schlüssel nicht für anderes missbrauchen.
+// Der Schlüssel bleibt auf dem Server. Der Browser schickt nur die gewählten Weichen
+// oder die Kennung eines Falls, keinen freien Text. So lässt sich der Schlüssel nicht für anderes missbrauchen.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 
 const { GEMINI_API_KEY, GEMINI_MODEL = "gemini-3.8-flash", GEMINI_URL = "https://generativelanguage.googleapis.com", PORT = "8787", MAX_PRO_STUNDE = "200" } = process.env;
 
@@ -37,6 +38,20 @@ export function fakten(w) {
   return weg.map(k => "- " + (k === "instanz" && w.entscheid === "nein" && w.instanz === "volk" ? "Das Parlament genehmigt, das Volk lehnt im fakultativen Referendum ab." : ERLAUBT[k][w[k]])).join("\n");
 }
 
+// Die Fälle stehen in derselben Datei, die auch der Browser anzeigt. So können sie nicht auseinanderlaufen.
+const { FAELLE, WERKE, EBENEN, STUFEN } = runInNewContext(await readFile(new URL("../prototyp/wirkung.js", import.meta.url), "utf8") + "\n;({ FAELLE, WERKE, EBENEN, STUFEN })");
+
+const REGELN_FALL = `Du vergleichst in höchstens 160 Wörtern und in einfachem Schweizer Hochdeutsch (kein ß), wie derselbe erfundene Fall unter vier Vertragswerken zwischen der Schweiz und der EU abläuft. Zeige vor allem, was sich für Bund, Kantone und Gemeinden unterscheidet.
+Verwende nur die unten genannten Fakten. Erfinde keine Zahlen, Beispiele von Sanktionen oder Zitate. Bewerte nicht, ob etwas gut, schlecht oder verfassungswidrig ist, und gib keine Abstimmungsempfehlung. Nur Fliesstext, keine Überschriften.`;
+
+export function faktenFall(id) {
+  const f = FAELLE.find(x => x.id === id);
+  return f ? `Fall: ${f.n}\n` + WERKE.map(w => {
+    const { s, e, stufe } = f.w[w.id];
+    return `${w.n} (${w.z}):\n${s.map(([ebene, t]) => `- ${EBENEN[ebene]}: ${t}`).join("\n")}\n- Ergebnis (${STUFEN[stufe].n}): ${e}`;
+  }).join("\n") : null;
+}
+
 const cache = new Map();
 let zaehler = { stunde: 0, n: 0 };
 function unterLimit() {
@@ -45,11 +60,11 @@ function unterLimit() {
   return ++zaehler.n <= Number(MAX_PRO_STUNDE);
 }
 
-async function frageGemini(text) {
+async function frageGemini(regeln, text) {
   const r = await fetch(`${GEMINI_URL}/v1beta/models/${GEMINI_MODEL}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": GEMINI_API_KEY },
-    body: JSON.stringify({ contents: [{ parts: [{ text: `${REGELN}\n\nFakten:\n${text}` }] }] }),
+    body: JSON.stringify({ contents: [{ parts: [{ text: `${regeln}\n\nFakten:\n${text}` }] }] }),
     signal: AbortSignal.timeout(30_000),
   });
   if (!r.ok) throw new Error(`Gemini antwortet mit ${r.status}`);
@@ -59,7 +74,7 @@ async function frageGemini(text) {
 }
 
 const json = (res, status, daten) => { res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" }); res.end(JSON.stringify(daten)); };
-const DATEIEN = { "/": ["index.html", "text/html"], "/index.html": ["index.html", "text/html"], "/styles.css": ["styles.css", "text/css"], "/daten.js": ["daten.js", "text/javascript"], "/app.js": ["app.js", "text/javascript"] };
+const DATEIEN = { "/": ["index.html", "text/html"], "/index.html": ["index.html", "text/html"], "/styles.css": ["styles.css", "text/css"], "/daten.js": ["daten.js", "text/javascript"], "/wirkung.js": ["wirkung.js", "text/javascript"], "/app.js": ["app.js", "text/javascript"] };
 
 export const server = createServer(async (req, res) => {
   const pfad = req.url.split("?")[0];
@@ -79,13 +94,14 @@ export const server = createServer(async (req, res) => {
     let roh = "";
     for await (const stueck of req) if ((roh += stueck).length > 1000) return json(res, 413, { fehler: "Anfrage zu gross" });
     let wahl; try { wahl = JSON.parse(roh); } catch { return json(res, 400, { fehler: "Ungültige Anfrage" }); }
-    const text = fakten(wahl);
+    const istFall = typeof wahl?.fall === "string";
+    const text = istFall ? faktenFall(wahl.fall) : fakten(wahl);
     if (!text) return json(res, 400, { fehler: "Unbekannte Auswahl" });
 
     // Es gibt nur wenige Kombinationen, darum wird jede Antwort einmal erzeugt und behalten.
     if (!cache.has(text)) {
       if (!unterLimit()) return json(res, 429, { fehler: "Stundenlimit erreicht" });
-      cache.set(text, await frageGemini(text));
+      cache.set(text, await frageGemini(istFall ? REGELN_FALL : REGELN, text));
     }
     json(res, 200, { text: cache.get(text) });
   } catch (fehler) {

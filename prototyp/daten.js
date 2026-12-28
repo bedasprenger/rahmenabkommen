@@ -20,6 +20,19 @@ const Q = {
   ipfzaDe: { t: "IP-FZA, amtliche deutsche Fassung, BBl 2026 3145", u: "https://www.fedlex.admin.ch/eli/fga/2026/3145/de" },
   aepfzaDe: { t: "ÄP-FZA, amtliche deutsche Fassung, BBl 2026 3144", u: "https://www.fedlex.admin.ch/eli/fga/2026/3144/de" },
   beihilfeDe: { t: "Beihilfeprotokoll Landverkehr, amtliche deutsche Fassung, BBl 2026 3150", u: "https://www.fedlex.admin.ch/eli/fga/2026/3150/de" },
+  b1fza: { t: "Freizügigkeitsabkommen 1999 (FZA), SR 0.142.112.681", u: "https://www.fedlex.admin.ch/eli/cc/2002/243/de" },
+  b1luft: { t: "Luftverkehrsabkommen 1999 (LVA), SR 0.748.127.192.68", u: "https://www.fedlex.admin.ch/eli/cc/2002/258/de" },
+  b1land: { t: "Landverkehrsabkommen 1999 (LandVA), SR 0.740.72", u: "https://www.fedlex.admin.ch/eli/cc/2002/257/de" },
+  b1agrar: { t: "Agrarabkommen 1999, SR 0.916.026.81", u: "https://www.fedlex.admin.ch/eli/cc/2002/323/de" },
+  b1mra: { t: "Abkommen über Konformitätsbewertungen 1999 (MRA), SR 0.946.526.81", u: "https://www.fedlex.admin.ch/eli/cc/2002/276/de" },
+  b1besch: { t: "Beschaffungsabkommen 1999 (BeschA), SR 0.172.052.68", u: "https://www.fedlex.admin.ch/eli/cc/2002/296/de" },
+  b2schengen: { t: "Schengen-Assoziierungsabkommen 2004 (SAA), SR 0.362.31", u: "https://www.fedlex.admin.ch/eli/cc/2008/113/de" },
+  b2dublin: { t: "Dublin-Assoziierungsabkommen 2004 (DAA), SR 0.142.392.68", u: "https://www.fedlex.admin.ch/eli/cc/2008/115/de" },
+  b2betrug: { t: "Betrugsbekämpfungsabkommen 2004 (BBA), SR 0.351.926.81", u: "https://www.fedlex.admin.ch/eli/cc/2009/211/de" },
+  b2statistik: { t: "Statistikabkommen 2004, SR 0.431.026.81", u: "https://www.fedlex.admin.ch/eli/cc/2006/866/de" },
+  b2umwelt: { t: "Umweltabkommen 2004, SR 0.814.092.681", u: "https://www.fedlex.admin.ch/eli/cc/2006/197/de" },
+  b2ruhe: { t: "Ruhegehälterabkommen 2004, SR 0.672.926.81", u: "https://www.fedlex.admin.ch/eli/cc/2005/359/de" },
+  paketDe: { t: "Übrige Abkommen des Pakets, amtliche deutsche Fassung, BBl 2026 3144 bis 3165", u: "https://www.fedlex.admin.ch/eli/fga/2026/3144/de" },
   bv: { t: "Bundesverfassung, SR 101", u: "https://www.fedlex.admin.ch/eli/cc/1999/404/de" },
   botschaft: { t: "Bundesrat, Botschaft zum Paket Schweiz–EU vom 13. März 2026, BBl 2026 3142", u: "https://www.fedlex.admin.ch/eli/fga/2026/3142/de" },
   brAug: { t: "Bundesrat, Medienmitteilung vom 12. August 2026", u: "https://www.admin.ch/de/newnsb/RGXBxhwg1XgQNouQ96sHx" },
@@ -401,7 +414,7 @@ const ARTIKEL = [
 ];
 
 const STAAT = [
-  { a: "Letztes Wort", ch: "Volk und Stände. Die Bundesversammlung übt die oberste Gewalt «unter Vorbehalt der Rechte von Volk und Ständen» aus.", chq: "Art. 148 BV", eu: "Die Mitgliedstaaten als Herren der Verträge. Im Alltag entscheiden Rat und Parlament gemeinsam, meist mit Mehrheit.", euq: "Art. 48 EUV, Art. 294 AEUV", paket: "Kein Beitritt zur EU. Jede Übernahme braucht die Zustimmung der Schweiz. Das Nein kann Folgen haben." },
+  { a: "Letztes Wort", ch: "Volk und Stände. Die Bundesversammlung übt die oberste Gewalt «unter Vorbehalt der Rechte von Volk und Ständen» aus.", chq: "Art. 148 BV", eu: "Die Mitgliedstaaten als Herren der Verträge. Im Alltag entscheiden Rat und Parlament gemeinsam, meist mit Mehrheit.", euq: "Art. 48 EUV, Art. 294 AEUV", paket: "Kein Beitritt zur EU. Jede Übernahme braucht die Zustimmung der Schweiz. Bei Lebensmitteln gelten Ausführungsvorschriften der EU aber vorübergehend schon vorher. Das Nein kann Folgen haben." },
   { a: "Direkte Demokratie", ch: "Volksinitiative und Referendum gehören zum Gesetzgebungsweg. Volk und Stände können die Verfassung ändern.", chq: "Art. 138 bis 142 BV", eu: "Repräsentativ. Die Europäische Bürgerinitiative kann einen Vorschlag anregen, aber nichts beschliessen.", euq: "Art. 10 und 11 EUV", paket: "Das Referendum gegen Übernahmebeschlüsse bleibt, bei Verträgen aber nur Ja oder Nein." },
   { a: "Föderalismus", ch: "Aufbau von unten. Kantone sind souverän, soweit die Verfassung sie nicht beschränkt.", chq: "Art. 3 und 47 BV", eu: "Die EU handelt nur in übertragenen Bereichen. In diesen geht ihr Recht vor. Wie ein Staat intern aufgebaut ist, bleibt ihm überlassen.", euq: "Art. 4 und 5 EUV", paket: "Kantone wirken über den Bund mit. Sie sind bei Beihilfen und Vollzug direkt betroffen." },
   { a: "Verhältnis der Rechtsordnungen", ch: "Völkerrecht ist zu beachten und für Gerichte massgebend. Ein absoluter Vorrang steht nicht in der Verfassung.", chq: "Art. 5 Abs. 4 und 190 BV", eu: "EU-Recht geht nationalem Recht vor und kann direkt gelten. Das hat der EuGH 1964 entwickelt.", euq: "Costa/ENEL, Art. 288 AEUV", paket: "Der EU-Vorrang gilt für die Schweiz nicht als solcher. Übernommenes Recht wirkt als Teil eines Staatsvertrags." },

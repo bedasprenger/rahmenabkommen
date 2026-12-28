@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vertrag und Verfassung</title>
-<meta name="claude:search" content="Informationsportal zum Vertragspaket Schweiz–EU und zur Schweizer Bundesverfassung. Vertragsartikel stehen im englischen Wortlaut mit eigener deutscher Übersetzung neben dem betroffenen Verfassungsartikel, mit Klartext, Thesen beider Seiten und Fallbeispiel. Mit Themenfilter, Suche, Glossar und durchspielbarem Szenario zum Rahmenabkommen und den Bilateralen III. Rot für die Verfassung, Blau für den Vertrag.">
+<meta name="claude:search" content="Informationsportal zum Vertragspaket Schweiz–EU und zur Schweizer Bundesverfassung. Vertragsartikel stehen im englischen Wortlaut mit eigener deutscher Übersetzung neben dem betroffenen Verfassungsartikel, mit Klartext, Thesen beider Seiten und Fallbeispiel. Mit Themenfilter, Suche, Glossar Vergleich der Wirkung von Bilateralen I, Bilateralen II, Entwurf 2018 und Paket auf Bund, Kantone und Gemeinden und durchspielbaren Szenarien zum Rahmenabkommen und den Bilateralen III. Rot für die Verfassung, Blau für den Vertrag.">
 <meta name="description" content="Die Vertragsartikel des Pakets Schweiz–EU im Wortlaut, verglichen mit der Bundesverfassung.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="styles.css">
@@ -15,7 +15,8 @@
   <a class="marke" href="#start">Vertrag und Verfassung</a>
   <nav aria-label="Hauptnavigation" class="scroll">
     <a href="#artikel">Vertragsartikel</a>
-    <a href="#szenario">Szenario</a>
+    <a href="#wirkung">Wirkung</a>
+    <a href="#szenario">Szenarien</a>
     <a href="#staat">Staatsverständnis</a>
     <a href="#wirtschaft">Wirtschaft</a>
     <a href="#glossar">Glossar</a>
@@ -72,17 +73,39 @@
   </div>
 </section>
 
+<section id="wirkung" class="band" aria-labelledby="h-wirkung">
+  <h2 id="h-wirkung">Wie stark wirken die Verträge auf Bund, Kantone und Gemeinden?</h2>
+  <p class="breit">Jedes Quadrat ist ein Abkommen. Je höher die Zahl, desto stärker bindet es die Stelle links. Am schärfsten ist die Folge bei Schengen und Dublin aus den Bilateralen II, dort kann das Abkommen von selbst enden. Laut Bundesrat kam das noch nie vor. Die meisten Abkommen mit Bindung hat das Paket 2026.</p>
+  <div id="stufen" class="stufen"></div>
+  <div id="matrix" class="matrix" role="group" aria-label="Wirkung nach Staatsebene und Vertragswerk"></div>
+  <div id="zelle" class="zelle" role="region" aria-live="polite" aria-label="Begründung der gewählten Einstufung"></div>
+  <p class="klein breit"><span class="art bewertung">Einstufung der Redaktion</span> Die Stufen folgen aus den Regeln in der Legende, sie sind kein Messwert. Gezählt werden Abkommen, nicht ihre Bedeutung. Wer die Freizügigkeit stärker gewichtet als die Statistik, kommt zu einem anderen Gesamtbild.</p>
+</section>
+
+<section id="faelle" class="band grau" aria-labelledby="h-faelle">
+  <h2 id="h-faelle">Ein Fall, vier Vertragswerke</h2>
+  <p class="breit">Wählen Sie einen Fall. Die Linie zeigt, welche Ebene wann handelt. Die Fälle sind erfunden, die Regeln stammen aus den Verträgen.</p>
+  <div class="chips" id="fallwahl" role="group" aria-label="Fall wählen"></div>
+  <div id="fallbild" class="fallbild" aria-live="polite"></div>
+  <div id="fallki" class="ki" hidden>
+    <button type="button" class="knopf">Unterschiede mit Gemini erklären</button>
+    <p class="klein">Der gewählte Fall wird an Google übermittelt. Keine persönlichen Angaben.</p>
+    <div class="kiantwort" role="status"></div>
+  </div>
+</section>
+
 <section id="szenario" class="band dunkel" aria-labelledby="h-szenario">
   <h2 id="h-szenario">Was passiert, wenn die EU neues Recht erlässt?</h2>
   <p class="breit">Wählen Sie die Weichen. Die Schritte folgen aus den Regeln im Protokoll zur Freizügigkeit (IP-FZA) und in der Bundesverfassung. Es ist ein Modell, keine Vorhersage.</p>
   <div class="szenario">
     <form id="szform"></form>
     <div>
+      <div id="szzeit" class="szzeit"></div>
       <ol id="szschritte" class="schritte" aria-live="polite"></ol>
       <div id="ki" class="ki" hidden>
-        <button type="button" id="kiknopf" class="knopf">Mit Gemini in Alltagssprache erklären</button>
+        <button type="button" class="knopf">Mit Gemini in Alltagssprache erklären</button>
         <p class="klein">Der gewählte Ablauf wird an Google übermittelt. Keine persönlichen Angaben.</p>
-        <div id="kiantwort" role="status"></div>
+        <div class="kiantwort" role="status"></div>
       </div>
     </div>
   </div>
@@ -116,6 +139,7 @@
         <li><strong>Wortlaut</strong> steht in Serifenschrift: beim Vertrag der englische Text, bei der Verfassung der amtliche deutsche. Auslassungen sind mit […] markiert, Ergänzungen stehen in eckigen Klammern.</li>
         <li><strong>Übersetzungen</strong> der Vertragsartikel stammen von uns und sind nicht amtlich. Weicht das amtliche Deutsch vom Englischen ab, steht der Unterschied beim Artikel.</li>
         <li><strong>Klartext und Fallbeispiele</strong> schreibt die Redaktion. Sie sind nicht rechtsverbindlich, die Fälle sind erfunden.</li>
+        <li><strong>Einstufungen der Wirkung</strong> sind Bewertungen der Redaktion nach offenen Regeln. Jede nennt die Bestimmung dahinter.</li>
         <li><strong>Bewertungen</strong> sind Aussagen Dritter mit Name und Quelle, sinngemäss wiedergegeben. Beide Thesen sehen gleich aus, ihre Reihenfolge ist kein Urteil.</li>
       </ul>
     </div>
@@ -128,6 +152,7 @@
       <h3>Was dieser Prototyp nicht leistet</h3>
       <ul>
         <li>Er zeigt Beispiele aus dem Protokoll zur Freizügigkeit und dem Beihilfeprotokoll zum Landverkehr. Andere Abkommen weichen in Einzelheiten ab.</li>
+        <li>Die Einstufung der Wirkung stützt sich auf die Vertragstexte, bei den Bilateralen und den übrigen Teilen des Pakets auf die deutsche Fassung. Anhänge sind nur vereinzelt geprüft.</li>
         <li>Dass Wirtschaftsprognosen nach den Vertragsartikeln kommen, ist ein redaktioneller Entscheid.</li>
         <li>Zitiert ist der englische Text vom 11. Februar 2026, wie ihn der Rat vor der Unterzeichnung vorlegte. Mit der unterzeichneten Urkunde ist er nicht abgeglichen.</li>
         <li>Übersetzungen und übrige Texte sind juristisch nicht gegengelesen. Impressum und verantwortliche Stelle fehlen noch.</li>
@@ -149,6 +174,7 @@
 </aside>
 
 <script src="daten.js"></script>
+<script src="wirkung.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
